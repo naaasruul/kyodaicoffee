@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kyodai. — satu cup, satu cerita</title>
+  <meta name="description"
+    content="Kyodai is a chill coffee spot made for lepak. Real coffee, honest prices, and a space young people actually love. Satu cup, satu cerita." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,400..600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #34160B;
+      --espresso-deep: #220D04;
+      --espresso-soft: #48261A;
+      --cream: #F4EFD6;
+      --cream-soft: #FBF8EC;
+      --cream-dim: #E4DCBE;
+      --strawberry: #D85C3F;
+      --strawberry-deep: #C0432B;
+      --matcha: #8A9A47;
+      --mango: #E0A43B;
+      --latte: #C9A77C;
+      --ink: #2A1108;
+      --maxw: 1180px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--espresso);
+      color: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      line-height: 1.04;
+      margin: 0;
+      letter-spacing: -.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .script {
+      font-family: "Caveat", cursive;
+      font-weight: 600;
+    }
+
+    .eyebrow {
+      font-family: "Caveat", cursive;
+      font-size: 1.45rem;
+      color: var(--strawberry);
+      line-height: 1;
+      display: inline-block;
+      transform: rotate(-3deg);
+    }
+
+    .eyebrow.on-cream {
+      color: var(--strawberry-deep);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55em;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 600;
+      font-size: .98rem;
+      padding: .85em 1.5em;
+      border-radius: 100px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
+      letter-spacing: .01em;
+    }
+
+    .btn-primary {
+      background: var(--strawberry);
+      color: var(--cream-soft);
+    }
+
+    .btn-primary:hover {
+      background: var(--strawberry-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      border-color: rgba(244, 239, 214, .35);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost.on-cream {
+      color: var(--ink);
+      border-color: rgba(42, 17, 8, .3);
+    }
+
+    .btn-ghost.on-cream:hover {
+      border-color: var(--ink);
+    }
+
+    .btn .arr {
+      transition: transform .25s var(--ease);
+    }
+
+    .btn:hover .arr {
+      transform: translateX(3px);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      transition: background .35s var(--ease), box-shadow .35s var(--ease), padding .35s var(--ease);
+      padding: 18px 0;
+    }
+
+    nav.scrolled {
+      background: rgba(34, 13, 4, .92);
+      backdrop-filter: blur(10px);
+      padding: 12px 0;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, .25);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: var(--cream);
+      letter-spacing: -.02em;
+      line-height: .9;
+    }
+
+    .brand .dot {
+      color: var(--strawberry);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a.lk {
+      font-weight: 500;
+      font-size: .96rem;
+      color: var(--cream-dim);
+      position: relative;
+      transition: color .2s;
+    }
+
+    .nav-links a.lk::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      height: 2px;
+      width: 0;
+      background: var(--strawberry);
+      transition: width .25s var(--ease);
+    }
+
+    .nav-links a.lk:hover {
+      color: var(--cream);
+    }
+
+    .nav-links a.lk:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 26px;
+      height: 2.5px;
+      background: var(--cream);
+      margin: 5px 0;
+      border-radius: 2px;
+      transition: .3s var(--ease);
+    }
+
+    .hero {
+      position: relative;
+      padding: 160px 0 90px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.6rem);
+      color: var(--cream);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--strawberry);
+    }
+
+    .hero-tag {
+      font-family: "Caveat", cursive;
+      font-size: clamp(2rem, 4.6vw, 3rem);
+      color: var(--latte);
+      margin: .1em 0 .35em;
+    }
+
+    .hero-lede {
+      font-size: 1.12rem;
+      color: var(--cream-dim);
+      max-width: 30ch;
+      margin: 0 0 1.8em;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 34px;
+      flex-wrap: wrap;
+    }
+
+    .stars {
+      color: var(--mango);
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    .proof-txt {
+      font-size: .92rem;
+      color: var(--cream-dim);
+    }
+
+    .proof-txt b {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .proof-div {
+      width: 1px;
+      height: 34px;
+      background: rgba(244, 239, 214, .2);
+    }
+
+    .hero-art {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .cup {
+      --milk: #E9DBB6;
+      --brew: #5A2E16;
+      position: relative;
+      width: 200px;
+      height: 270px;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, .4));
+    }
+
+    .cup .lid {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px;
+      height: 34px;
+      border-radius: 60px 60px 14px 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(220, 220, 220, .28));
+      border: 1px solid rgba(255, 255, 255, .45);
+    }
+
+    .cup .straw {
+      position: absolute;
+      top: -44px;
+      left: 58%;
+      width: 13px;
+      height: 96px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--strawberry), var(--strawberry-deep));
+      transform: rotate(11deg);
+      z-index: 3;
+    }
+
+    .cup .body {
+      position: absolute;
+      top: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 178px;
+      height: 240px;
+      overflow: hidden;
+      clip-path: polygon(8% 0, 92% 0, 80% 100%, 20% 100%);
+      background: linear-gradient(180deg, var(--milk) 0%, var(--milk) 38%, var(--brew) 58%, var(--brew) 100%);
+      border-left: 2px solid rgba(255, 255, 255, .22);
+      border-right: 2px solid rgba(0, 0, 0, .08);
+    }
+
+    .cup .gloss {
+      position: absolute;
+      top: 0;
+      left: 14%;
+      width: 14px;
+      height: 100%;
+      background: rgba(255, 255, 255, .16);
+      filter: blur(3px);
+    }
+
+    .cup .ice {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 70px;
+    }
+
+    .cup .ice i {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: rgba(255, 255, 255, .34);
+      border: 1px solid rgba(255, 255, 255, .5);
+      border-radius: 6px;
+    }
+
+    .cup .ice i:nth-child(1) {
+      left: 8px;
+      top: 6px;
+      transform: rotate(18deg);
+    }
+
+    .cup .ice i:nth-child(2) {
+      left: 54px;
+      top: 0;
+      transform: rotate(-12deg);
+    }
+
+    .cup .ice i:nth-child(3) {
+      left: 96px;
+      top: 10px;
+      transform: rotate(22deg);
+    }
+
+    .cup .label {
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 2;
+    }
+
+    .cup .label b {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      color: var(--cream-soft);
+      font-size: 1.15rem;
+      line-height: .88;
+      display: block;
+    }
+
+    .cup .label small {
+      font-family: "Caveat", cursive;
+      color: rgba(251, 248, 236, .8);
+      font-size: .7rem;
+    }
+
+    .float {
+      animation: bob 5s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    .sticker {
+      position: absolute;
+      font-family: "Caveat", cursive;
+      color: var(--espresso);
+      background: var(--mango);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 1.15rem;
+      line-height: 1;
+      transform: rotate(-8deg);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .3);
+      z-index: 4;
+    }
+
+    .hero-art .sticker {
+      top: 14px;
+      right: -6px;
+    }
+
+    section {
+      position: relative;
+    }
+
+    .pad {
+      padding: 96px 0;
+    }
+
+    .cream-panel {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .cream-panel h2,
+    .cream-panel h3 {
+      color: var(--ink);
+    }
+
+    .sec-head {
+      max-width: 640px;
+      margin-bottom: 54px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      margin: .18em 0 .35em;
+    }
+
+    .sec-head p {
+      font-size: 1.08rem;
+      color: rgba(42, 17, 8, .66);
+      margin: 0;
+    }
+
+    .on-dark .sec-head p {
+      color: var(--cream-dim);
+    }
+
+    .squig {
+      display: block;
+      width: 130px;
+      height: 12px;
+      margin-top: 6px;
+    }
+
+    .squig path {
+      stroke: var(--strawberry);
+      stroke-width: 4;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .pillar {
+      background: var(--cream-soft);
+      border: 1.5px solid rgba(42, 17, 8, .1);
+      border-radius: 22px;
+      padding: 32px 28px;
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+
+    .pillar:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(52, 22, 11, .12);
+    }
+
+    .pillar .ico {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+    }
+
+    .pillar:nth-child(1) .ico {
+      background: rgba(216, 92, 63, .16);
+    }
+
+    .pillar:nth-child(2) .ico {
+      background: rgba(138, 154, 71, .18);
+    }
+
+    .pillar:nth-child(3) .ico {
+      background: rgba(224, 164, 59, .2);
+    }
+
+    .pillar h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .pillar p {
+      margin: 0;
+      color: rgba(42, 17, 8, .7);
+      font-size: 1rem;
+    }
+
+    .pillar .hand {
+      font-family: "Caveat", cursive;
+      font-size: 1.2rem;
+      color: var(--strawberry-deep);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .best-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 10px;
+    }
+
+    .best-card {
+      background: var(--espresso-soft);
+      border: 1.5px solid rgba(244, 239, 214, .12);
+      border-radius: 26px;
+      padding: 34px;
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s var(--ease), border-color .3s var(--ease);
+    }
+
+    .best-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(216, 92, 63, .5);
+    }
+
+    .best-card .cup {
+      width: 130px;
+      height: 182px;
+      flex: none;
+      filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .4));
+    }
+
+    .best-card .cup .lid {
+      width: 112px;
+      height: 24px;
+    }
+
+    .best-card .cup .body {
+      width: 118px;
+      height: 160px;
+      top: 18px;
+    }
+
+    .best-card .cup .label {
+      top: 78px;
+    }
+
+    .best-card .cup .label b {
+      font-size: .85rem;
+    }
+
+    .best-card .cup .ice {
+      display: none;
+    }
+
+    .best-card .cup .straw {
+      height: 70px;
+      top: -30px;
+    }
+
+    .best-info {
+      flex: 1;
+    }
+
+    .best-tag {
+      font-family: "Caveat", cursive;
+      font-size: 1.15rem;
+      color: var(--mango);
+      display: inline-block;
+      transform: rotate(-3deg);
+    }
+
+    .best-card h3 {
+      font-size: 1.7rem;
+      color: var(--cream);
+      margin: 2px 0 6px;
+    }
+
+    .best-card .price {
+      font-weight: 700;
+      color: var(--strawberry);
+      font-size: 1.05rem;
+    }
+
+    .best-card .price span {
+      color: var(--cream-dim);
+      font-weight: 500;
+      font-size: .85rem;
+    }
+
+    .best-card blockquote {
+      margin: 14px 0 0;
+      font-size: .95rem;
+      color: var(--cream-dim);
+      font-style: italic;
+      border-left: 3px solid var(--strawberry);
+      padding-left: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 38px;
+    }
+
+    .tab {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: .7em 1.4em;
+      border-radius: 100px;
+      border: 2px solid rgba(42, 17, 8, .18);
+      background: transparent;
+      color: var(--ink);
+      transition: all .25s var(--ease);
+    }
+
+    .tab:hover {
+      border-color: var(--ink);
+    }
+
+    .tab.active {
+      background: var(--espresso);
+      color: var(--cream);
+      border-color: var(--espresso);
+    }
+
+    .tab .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .menu-panel {
+      display: none;
+      animation: fade .4s var(--ease);
+    }
+
+    .menu-panel.show {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 56px;
+    }
+
+    .m-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px dashed rgba(42, 17, 8, .2);
+    }
+
+    .m-name {
+      font-weight: 600;
+      font-size: 1.06rem;
+      color: var(--ink);
+    }
+
+    .m-flag {
+      font-family: "Caveat", cursive;
+      font-size: .95rem;
+      padding: 1px 9px;
+      border-radius: 20px;
+      line-height: 1.3;
+      margin-left: 6px;
+    }
+
+    .m-flag.best {
+      background: var(--mango);
+      color: var(--ink);
+    }
+
+    .m-flag.new {
+      background: var(--strawberry);
+      color: var(--cream-soft);
+    }
+
+    .m-dots {
+      flex: 1;
+      border-bottom: 1px dotted rgba(42, 17, 8, .28);
+      transform: translateY(-4px);
+      min-width: 18px;
+    }
+
+    .m-price {
+      font-weight: 700;
+      color: var(--strawberry-deep);
+      white-space: nowrap;
+      font-size: 1rem;
+      text-align: right;
+    }
+
+    .m-price small {
+      color: rgba(42, 17, 8, .5);
+      font-weight: 600;
+      font-size: .74rem;
+      letter-spacing: .04em;
+    }
+
+    .menu-note {
+      margin-top: 24px;
+      font-family: "Caveat", cursive;
+      font-size: 1.25rem;
+      color: var(--strawberry-deep);
+    }
+
+    .food-sub {
+      font-size: .9rem;
+      color: rgba(42, 17, 8, .6);
+      font-style: italic;
+      display: block;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    .rev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .score-card {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .score {
+      text-align: center;
+    }
+
+    .score b {
+      font-family: "Fraunces", serif;
+      font-size: 2.6rem;
+      color: var(--mango);
+      display: block;
+      line-height: 1;
+    }
+
+    .score small {
+      font-size: .82rem;
+      color: var(--cream-dim);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .rev-card {
+      background: var(--espresso-soft);
+      border: 1px solid rgba(244, 239, 214, .1);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform .3s var(--ease);
+    }
+
+    .rev-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .rev-card .rstars {
+      color: var(--mango);
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .rev-card p {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      color: var(--cream);
+    }
+
+    .rev-who {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .rev-av {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--strawberry);
+      display: grid;
+      place-items: center;
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      color: var(--cream-soft);
+      flex: none;
+    }
+
+    .rev-av.g2 {
+      background: var(--matcha);
+    }
+
+    .rev-av.g3 {
+      background: var(--mango);
+      color: var(--ink);
+    }
+
+    .rev-who b {
+      display: block;
+      font-size: .95rem;
+      color: var(--cream);
+    }
+
+    .rev-who small {
+      font-size: .8rem;
+      color: var(--cream-dim);
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 46px;
+      align-items: start;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(42, 17, 8, .12);
+    }
+
+    .info-row .ic {
+      font-size: 1.4rem;
+      width: 30px;
+      flex: none;
+    }
+
+    .info-row h4 {
+      font-family: "Fraunces", serif;
+      font-size: 1.15rem;
+      margin: 0 0 3px;
+      color: var(--ink);
+    }
+
+    .info-row p {
+      margin: 0;
+      color: rgba(42, 17, 8, .7);
+      font-size: .98rem;
+    }
+
+    .placeholder {
+      color: var(--strawberry-deep);
+      font-weight: 600;
+    }
+
+    .expect {
+      background: var(--espresso);
+      color: var(--cream);
+      border-radius: 26px;
+      padding: 38px;
+    }
+
+    .expect h3 {
+      color: var(--cream);
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .expect .script {
+      color: var(--mango);
+      font-size: 1.3rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .chip {
+      background: var(--espresso-soft);
+      border: 1px solid rgba(244, 239, 214, .14);
+      padding: .5em 1em;
+      border-radius: 100px;
+      font-size: .9rem;
+      color: var(--cream-dim);
+    }
+
+    .chip b {
+      color: var(--cream);
+    }
+
+    .visit-cta {
+      margin-top: 26px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .photo-slot {
+      border: 2px dashed rgba(42, 17, 8, .28);
+      border-radius: 22px;
+      background: rgba(52, 22, 11, .04);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 40px 24px;
+      color: rgba(42, 17, 8, .55);
+      min-height: 200px;
+    }
+
+    .photo-slot .ic {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .photo-slot b {
+      display: block;
+      color: var(--ink);
+      font-family: "Fraunces", serif;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .photo-slot small {
+      font-size: .85rem;
+    }
+
+    footer {
+      background: var(--espresso-deep);
+      padding: 70px 0 36px;
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .foot-brand {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 2.4rem;
+      color: var(--cream);
+      line-height: .85;
+    }
+
+    .foot-brand .dot {
+      color: var(--strawberry);
+    }
+
+    .foot-tag {
+      font-family: "Caveat", cursive;
+      font-size: 1.5rem;
+      color: var(--latte);
+      margin-top: 4px;
+    }
+
+    .foot-col h5 {
+      font-family: "Fraunces", serif;
+      font-size: 1.1rem;
+      margin: 0 0 14px;
+      color: var(--cream);
+    }
+
+    .foot-col a {
+      display: block;
+      color: var(--cream-dim);
+      font-size: .96rem;
+      padding: 5px 0;
+      transition: color .2s;
+    }
+
+    .foot-col a:hover {
+      color: var(--strawberry);
+    }
+
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 26px;
+      border-top: 1px solid rgba(244, 239, 214, .12);
+      font-size: .85rem;
+      color: rgba(244, 239, 214, .55);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .hero-art {
+        order: -1;
+        margin-bottom: 10px;
+      }
+
+      .pillars,
+      .rev-grid,
+      .best-grid,
+      .foot-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .visit-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .foot-grid {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width:680px) {
+      .nav-links {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(78vw, 320px);
+        background: var(--espresso-deep);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 26px;
+        padding: 40px;
+        transform: translateX(100%);
+        transition: transform .4s var(--ease);
+        box-shadow: -20px 0 50px rgba(0, 0, 0, .4);
+      }
+
+      .nav-links.open {
+        transform: none;
+      }
+
+      .nav-toggle {
+        display: block;
+        z-index: 70;
+      }
+
+      .nav-open .nav-toggle span:nth-child(1) {
+        transform: translateY(7.5px) rotate(45deg);
+      }
+
+      .nav-open .nav-toggle span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-open .nav-toggle span:nth-child(3) {
+        transform: translateY(-7.5px) rotate(-45deg);
+      }
+
+      .pad {
+        padding: 70px 0;
+      }
+
+      .wrap {
+        padding: 0 20px;
+      }
+
+      .hero {
+        padding: 130px 0 60px;
+      }
+
+      .best-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .rev-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body class="on-dark">
+
+  <nav id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">kyo<span class="dot">.</span>dai</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#story" class="lk">Our Story</a>
+        <a href="#best" class="lk">Best Sellers</a>
+        <a href="#menu" class="lk">Menu</a>
+        <a href="#reviews" class="lk">Reviews</a>
+        <a href="#visit" class="btn btn-primary" style="padding:.6em 1.2em;">Visit us <span class="arr">→</span></a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">welcome to kyodai.</span>
+        <h1>Every cup carries a <em>story.</em></h1>
+        <p class="hero-tag">satu cup, satu cerita</p>
+        <p class="hero-lede">A chill little coffee spot made for lepak, good talks, and unhurried afternoons. Real
+          coffee, honest prices — and a crew that treats you like a regular from day one.</p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn btn-primary">See the menu <span class="arr">→</span></a>
+          <a href="#visit" class="btn btn-ghost">Find us</a>
+        </div>
+        <div class="hero-proof">
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="proof-txt"><b>Loved on Google</b> by KL's young crowd</div>
+          </div>
+          <div class="proof-div"></div>
+          <div class="proof-txt">Food <b>5</b> · Service <b>5</b> · Vibe <b>5</b></div>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="cup float" style="--milk:#E9DBB6;--brew:#5A2E16;">
+          <div class="straw"></div>
+          <div class="lid"></div>
+          <div class="body">
+            <div class="gloss"></div>
+          </div>
+          <div class="ice"><i></i><i></i><i></i></div>
+          <div class="label"><b>kyo dai.</b><small>satu cup satu cerita</small></div>
+        </div>
+        <span class="sticker">best seller!</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="pad cream-panel" id="story">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow on-cream">why people stay</span>
+        <h2>More than coffee. It's a place to belong.</h2>
+        <svg class="squig" viewBox="0 0 130 12">
+          <path d="M2 8 Q 22 1, 42 7 T 82 7 T 128 5" />
+        </svg>
+        <p>Kyodai started with one simple idea: a warm corner where anyone can pull up a chair, slow down, and feel at
+          home. The team is young, the playlist is easy, and the door's always open.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal">
+          <div class="ico">☕</div>
+          <span class="hand">made with care</span>
+          <h3>Coffee worth the visit</h3>
+          <p>Carefully pulled espresso and creamy lattes — our Irish Creamy Latte is the one regulars keep coming back
+            for.</p>
+        </div>
+        <div class="pillar reveal">
+          <div class="ico">🪴</div>
+          <span class="hand">come as you are</span>
+          <h3>Built for lepak</h3>
+          <p>Chill, unhurried, and easy on the wallet. Bring a book, bring your friends, or just bring yourself.</p>
+        </div>
+        <div class="pillar reveal">
+          <div class="ico">🤝</div>
+          <span class="hand">no surprises</span>
+          <h3>Honest, friendly prices</h3>
+          <p>Drinks from RM 8.90 and real meals from RM 3. What you see on the menu is what you pay — always.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="best">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">the crowd favourites</span>
+        <h2>Two cups everyone orders</h2>
+        <p>Not sure where to start? These are the ones our regulars and reviewers can't stop talking about.</p>
+      </div>
+      <div class="best-grid">
+        <div class="best-card reveal">
+          <div class="cup" style="--milk:#EBDDBA;--brew:#4A2614;">
+            <div class="straw"></div>
+            <div class="lid"></div>
+            <div class="body">
+              <div class="gloss"></div>
+            </div>
+            <div class="label"><b>kyo dai.</b></div>
+          </div>
+          <div class="best-info">
+            <span class="best-tag">★ best seller</span>
+            <h3>Irish Creamy Latte</h3>
+            <div class="price">HOT 10.9 <span>/</span> ICE 11.9 <span>RM</span></div>
+            <blockquote>"Seriously so good — creamy, well-balanced, and not too sweet."</blockquote>
+          </div>
+        </div>
+        <div class="best-card reveal">
+          <div class="cup" style="--milk:#EBB6BE;--brew:#4A2418;">
+            <div class="straw"></div>
+            <div class="lid"></div>
+            <div class="body">
+              <div class="gloss"></div>
+            </div>
+            <div class="label"><b>kyo dai.</b></div>
+          </div>
+          <div class="best-info">
+            <span class="best-tag">★ best seller</span>
+            <h3>Kyodai Ichigo Choc</h3>
+            <div class="price">ICE 12.9 <span>RM</span></div>
+            <blockquote>"Even the non-coffee options are delicious — strawberry &amp; chocolate done right."
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad cream-panel" id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow on-cream">all prices in ringgit</span>
+        <h2>The full menu</h2>
+        <p>Coffee, non-coffee, and proper food to go with it. No hidden costs — just pick your story.</p>
+      </div>
+
+      <div class="tabs reveal">
+        <button class="tab active" data-tab="coffee"><span class="dot" style="background:#5A2E16"></span>Coffee</button>
+        <button class="tab" data-tab="noncoffee"><span class="dot"
+            style="background:var(--strawberry)"></span>Non-Coffee</button>
+        <button class="tab" data-tab="food"><span class="dot" style="background:var(--matcha)"></span>Food</button>
+      </div>
+
+      <div class="menu-panel show" id="coffee">
+        <div class="menu-grid">
+          <div class="m-item"><span class="m-name">Americano</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 8.9 · <small>ICE</small> 9.9</span></div>
+          <div class="m-item"><span class="m-name">Latte</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 9.9 · <small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Mocha</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Vanilla Latte</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Salted Caramel Latte</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Irish Creamy Latte<span class="m-flag best">best</span></span><span
+              class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Spanish Latte</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Caramel Macchiato</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Hazelnut Latte</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Dirty Strawberry</span><span class="m-dots"></span><span
+              class="m-price"><small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Dirty Mango</span><span class="m-dots"></span><span
+              class="m-price"><small>ICE</small> 12.9</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="noncoffee">
+        <div class="menu-grid">
+          <div class="m-item"><span class="m-name">Chocolate</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Hazelnut Choc</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 11.9 · <small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Kyodai Ichigo Choc<span class="m-flag best">best</span></span><span
+              class="m-dots"></span><span class="m-price"><small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Ichigo Latte</span><span class="m-dots"></span><span
+              class="m-price"><small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Mango Latte</span><span class="m-dots"></span><span
+              class="m-price"><small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Matcha Latte</span><span class="m-dots"></span><span
+              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Matcha Ichigo</span><span class="m-dots"></span><span
+              class="m-price"><small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Matcha Choc</span><span class="m-dots"></span><span
+              class="m-price"><small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Matcha Mango</span><span class="m-dots"></span><span
+              class="m-price"><small>ICE</small> 13.9</span></div>
+          <div class="m-item"><span class="m-name">Ichigo Spark<span class="m-flag new">new</span></span><span
+              class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Mango Spark<span class="m-flag new">new</span></span><span
+              class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Blueberry Spark<span class="m-flag new">new</span></span><span
+              class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="food">
+        <div class="menu-grid">
+          <div class="m-item"><span class="m-name">Nasi Lemak Bunjut<span class="food-sub">+ Telur Mata RM 1.50 ·
+                Chicken Popcorn RM 3.00</span></span><span class="m-dots"></span><span class="m-price">3.00</span></div>
+          <div class="m-item"><span class="m-name">Indomie Telur</span><span class="m-dots"></span><span
+              class="m-price">5.00</span></div>
+          <div class="m-item"><span class="m-name">Indomie Chicken Popcorn</span><span class="m-dots"></span><span
+              class="m-price">7.00</span></div>
+          <div class="m-item"><span class="m-name">Indomie Special<span class="food-sub">Telur + Chicken
+                Popcorn</span></span><span class="m-dots"></span><span class="m-price">8.50</span></div>
+          <div class="m-item"><span class="m-name">Omori Telur</span><span class="m-dots"></span><span
+              class="m-price">9.50</span></div>
+          <div class="m-item"><span class="m-name">Omori Chicken Popcorn</span><span class="m-dots"></span><span
+              class="m-price">14.50</span></div>
+          <div class="m-item"><span class="m-name">Omori Special<span class="food-sub">Double portion
+                Indomie</span></span><span class="m-dots"></span><span class="m-price">16.50</span></div>
+          <div class="m-item"><span class="m-name">Ramen Telur</span><span class="m-dots"></span><span
+              class="m-price">10.50</span></div>
+          <div class="m-item"><span class="m-name">Ramen Chicken Popcorn</span><span class="m-dots"></span><span
+              class="m-price">13.50</span></div>
+          <div class="m-item"><span class="m-name">Ramen Special<span class="food-sub">2 flavours — Original &amp;
+                Carbonara</span></span><span class="m-dots"></span><span class="m-price">15.50</span></div>
+        </div>
+        <p class="menu-note">All food prices in RM · ask the crew about today's specials ✦</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="reviews">
+    <div class="wrap">
+      <div class="rev-top reveal">
+        <div class="sec-head" style="margin-bottom:0;">
+          <span class="eyebrow">satu cup, satu cerita</span>
+          <h2>Real stories from real regulars</h2>
+          <p>Straight from our Google reviews — unedited and unfiltered.</p>
+        </div>
+        <div class="score-card">
+          <div class="score"><b>5.0</b><small>Food</small></div>
+          <div class="score"><b>5.0</b><small>Service</small></div>
+          <div class="score"><b>5.0</b><small>Atmosphere</small></div>
+        </div>
+      </div>
+
+      <div class="rev-grid">
+        <div class="rev-card reveal">
+          <div class="rstars">★★★★★</div>
+          <p>"The vibe is amazing 🔥 Their Irish Latte is seriously so good — creamy, well-balanced, and not too sweet.
+            The place is super chill too, perfect for lepak. Definitely coming again."</p>
+          <div class="rev-who">
+            <div class="rev-av">S</div>
+            <div><b>Syahir Aiman</b><small>Google review</small></div>
+          </div>
+        </div>
+        <div class="rev-card reveal">
+          <div class="rstars">★★★★★</div>
+          <p>"The coffee is delicious, even the non-coffee options are delicious too 🥳 The food is also top-notch, and
+            it's truly a place for young people. The vendors are young too. Keep it up 👏"</p>
+          <div class="rev-who">
+            <div class="rev-av g2">E</div>
+            <div><b>Effie Amri Abdul Majid</b><small>Local Guide</small></div>
+          </div>
+        </div>
+        <div class="rev-card reveal">
+          <div class="rstars">★★★★★</div>
+          <p>"Food: 5 · Service: 5 · Atmosphere: 5. A spot that gets it right across the board — exactly what you want
+            for a quiet dine-in."</p>
+          <div class="rev-who">
+            <div class="rev-av g3">M</div>
+            <div><b>Mikail Isaac</b><small>Google review</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad cream-panel" id="visit">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow on-cream">come say hi</span>
+        <h2>Jom, pull up a chair.</h2>
+        <p>We'd love to be part of your next good afternoon. Here's everything you need to find us.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="reveal">
+          <div class="info-row">
+            <span class="ic">📍</span>
+            <div>
+              <h4>Where to find us</h4>
+              <p class="placeholder">[ Add your full address here ]</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ic">🕒</span>
+            <div>
+              <h4>Opening hours</h4>
+              <p class="placeholder">[ e.g. Mon–Sun · 10:00am – 11:00pm ]</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ic">📞</span>
+            <div>
+              <h4>Call or WhatsApp</h4>
+              <p class="placeholder">[ Add your phone number ]</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="ic">📷</span>
+            <div>
+              <h4>Follow the daily story</h4>
+              <p>Instagram <b>@kyodaicoffeei</b> · TikTok <b>@kyodaicoffee</b></p>
+            </div>
+          </div>
+          <div class="visit-cta">
+            <a href="#" class="btn btn-primary">Get directions <span class="arr">→</span></a>
+            <a href="https://instagram.com/kyodaicoffeei" class="btn btn-ghost on-cream">Follow us</a>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="expect">
+            <span class="script">what to expect</span>
+            <h3>Easy, affordable, made for company</h3>
+            <p style="color:var(--cream-dim);margin:.4em 0 0;">Dine in, take it slow, and bring the whole gang — we're
+              set up for groups big and small.</p>
+            <div class="chips">
+              <span class="chip"><b>Dine-in</b> welcome</span>
+              <span class="chip"><b>RM 1–20</b> per person</span>
+              <span class="chip">Groups of <b>5–8</b></span>
+              <span class="chip"><b>9+</b> friendly</span>
+              <span class="chip">Wifi &amp; chill</span>
+            </div>
+          </div>
+          <div class="photo-slot" style="margin-top:24px;">
+            <div>
+              <span class="ic">🖼️</span>
+              <b>Add a photo of your space here</b>
+              <small>A real shot of the cafe, your team, or a busy afternoon builds the most trust.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand">kyo<span class="dot">.</span>dai</div>
+          <div class="foot-tag">satu cup satu cerita</div>
+          <p style="color:rgba(244,239,214,.6);max-width:30ch;margin-top:14px;">One cup, one story. Come write yours
+            with us.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Explore</h5>
+          <a href="#story">Our Story</a>
+          <a href="#best">Best Sellers</a>
+          <a href="#menu">Menu</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h5>Find us</h5>
+          <a href="https://instagram.com/kyodaicoffeei">Instagram</a>
+          <a href="https://tiktok.com/@kyodaicoffee">TikTok</a>
+          <a href="#visit">Location &amp; hours</a>
+          <a href="#visit">Get directions</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Kyodai Coffee. All rights reserved.</span>
+        <span>Made with care, one cup at a time ☕</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('open');
+      document.body.classList.toggle('nav-open');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open'); document.body.classList.remove('nav-open');
+    }));
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('show'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('show');
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+
+</html>
