@@ -1,1214 +1,406 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kyodai. — satu cup, satu cerita</title>
-  <meta name="description"
-    content="Kyodai is a chill coffee spot made for lepak. Real coffee, honest prices, and a space young people actually love. Satu cup, satu cerita." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,400..600&display=swap"
-    rel="stylesheet" />
-  <style>
-    :root {
-      --espresso: #34160B;
-      --espresso-deep: #220D04;
-      --espresso-soft: #48261A;
-      --cream: #F4EFD6;
-      --cream-soft: #FBF8EC;
-      --cream-dim: #E4DCBE;
-      --strawberry: #D85C3F;
-      --strawberry-deep: #C0432B;
-      --matcha: #8A9A47;
-      --mango: #E0A43B;
-      --latte: #C9A77C;
-      --ink: #2A1108;
-      --maxw: 1180px;
-      --ease: cubic-bezier(.22, .61, .36, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      background: var(--espresso);
-      color: var(--cream);
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      * {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: "Fraunces", serif;
-      font-weight: 600;
-      line-height: 1.04;
-      margin: 0;
-      letter-spacing: -.01em;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .wrap {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    .script {
-      font-family: "Caveat", cursive;
-      font-weight: 600;
-    }
-
-    .eyebrow {
-      font-family: "Caveat", cursive;
-      font-size: 1.45rem;
-      color: var(--strawberry);
-      line-height: 1;
-      display: inline-block;
-      transform: rotate(-3deg);
-    }
-
-    .eyebrow.on-cream {
-      color: var(--strawberry-deep);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .55em;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 600;
-      font-size: .98rem;
-      padding: .85em 1.5em;
-      border-radius: 100px;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
-      letter-spacing: .01em;
-    }
-
-    .btn-primary {
-      background: var(--strawberry);
-      color: var(--cream-soft);
-    }
-
-    .btn-primary:hover {
-      background: var(--strawberry-deep);
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--cream);
-      border-color: rgba(244, 239, 214, .35);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--cream);
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost.on-cream {
-      color: var(--ink);
-      border-color: rgba(42, 17, 8, .3);
-    }
-
-    .btn-ghost.on-cream:hover {
-      border-color: var(--ink);
-    }
-
-    .btn .arr {
-      transition: transform .25s var(--ease);
-    }
-
-    .btn:hover .arr {
-      transform: translateX(3px);
-    }
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 60;
-      transition: background .35s var(--ease), box-shadow .35s var(--ease), padding .35s var(--ease);
-      padding: 18px 0;
-    }
-
-    nav.scrolled {
-      background: rgba(34, 13, 4, .92);
-      backdrop-filter: blur(10px);
-      padding: 12px 0;
-      box-shadow: 0 6px 30px rgba(0, 0, 0, .25);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      font-family: "Fraunces", serif;
-      font-weight: 700;
-      font-size: 1.55rem;
-      color: var(--cream);
-      letter-spacing: -.02em;
-      line-height: .9;
-    }
-
-    .brand .dot {
-      color: var(--strawberry);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .nav-links a.lk {
-      font-weight: 500;
-      font-size: .96rem;
-      color: var(--cream-dim);
-      position: relative;
-      transition: color .2s;
-    }
-
-    .nav-links a.lk::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -5px;
-      height: 2px;
-      width: 0;
-      background: var(--strawberry);
-      transition: width .25s var(--ease);
-    }
-
-    .nav-links a.lk:hover {
-      color: var(--cream);
-    }
-
-    .nav-links a.lk:hover::after {
-      width: 100%;
-    }
-
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: 0;
-      cursor: pointer;
-      padding: 6px;
-    }
-
-    .nav-toggle span {
-      display: block;
-      width: 26px;
-      height: 2.5px;
-      background: var(--cream);
-      margin: 5px 0;
-      border-radius: 2px;
-      transition: .3s var(--ease);
-    }
-
-    .hero {
-      position: relative;
-      padding: 160px 0 90px;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .hero h1 {
-      font-size: clamp(3rem, 7vw, 5.6rem);
-      color: var(--cream);
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--strawberry);
-    }
-
-    .hero-tag {
-      font-family: "Caveat", cursive;
-      font-size: clamp(2rem, 4.6vw, 3rem);
-      color: var(--latte);
-      margin: .1em 0 .35em;
-    }
-
-    .hero-lede {
-      font-size: 1.12rem;
-      color: var(--cream-dim);
-      max-width: 30ch;
-      margin: 0 0 1.8em;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .hero-proof {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-top: 34px;
-      flex-wrap: wrap;
-    }
-
-    .stars {
-      color: var(--mango);
-      letter-spacing: 2px;
-      font-size: 1.1rem;
-    }
-
-    .proof-txt {
-      font-size: .92rem;
-      color: var(--cream-dim);
-    }
-
-    .proof-txt b {
-      color: var(--cream);
-      font-weight: 700;
-    }
-
-    .proof-div {
-      width: 1px;
-      height: 34px;
-      background: rgba(244, 239, 214, .2);
-    }
-
-    .hero-art {
-      display: flex;
-      justify-content: center;
-      position: relative;
-    }
-
-    .cup {
-      --milk: #E9DBB6;
-      --brew: #5A2E16;
-      position: relative;
-      width: 200px;
-      height: 270px;
-      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, .4));
-    }
-
-    .cup .lid {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 170px;
-      height: 34px;
-      border-radius: 60px 60px 14px 14px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(220, 220, 220, .28));
-      border: 1px solid rgba(255, 255, 255, .45);
-    }
-
-    .cup .straw {
-      position: absolute;
-      top: -44px;
-      left: 58%;
-      width: 13px;
-      height: 96px;
-      border-radius: 8px;
-      background: linear-gradient(90deg, var(--strawberry), var(--strawberry-deep));
-      transform: rotate(11deg);
-      z-index: 3;
-    }
-
-    .cup .body {
-      position: absolute;
-      top: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 178px;
-      height: 240px;
-      overflow: hidden;
-      clip-path: polygon(8% 0, 92% 0, 80% 100%, 20% 100%);
-      background: linear-gradient(180deg, var(--milk) 0%, var(--milk) 38%, var(--brew) 58%, var(--brew) 100%);
-      border-left: 2px solid rgba(255, 255, 255, .22);
-      border-right: 2px solid rgba(0, 0, 0, .08);
-    }
-
-    .cup .gloss {
-      position: absolute;
-      top: 0;
-      left: 14%;
-      width: 14px;
-      height: 100%;
-      background: rgba(255, 255, 255, .16);
-      filter: blur(3px);
-    }
-
-    .cup .ice {
-      position: absolute;
-      top: 34px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 150px;
-      height: 70px;
-    }
-
-    .cup .ice i {
-      position: absolute;
-      width: 30px;
-      height: 30px;
-      background: rgba(255, 255, 255, .34);
-      border: 1px solid rgba(255, 255, 255, .5);
-      border-radius: 6px;
-    }
-
-    .cup .ice i:nth-child(1) {
-      left: 8px;
-      top: 6px;
-      transform: rotate(18deg);
-    }
-
-    .cup .ice i:nth-child(2) {
-      left: 54px;
-      top: 0;
-      transform: rotate(-12deg);
-    }
-
-    .cup .ice i:nth-child(3) {
-      left: 96px;
-      top: 10px;
-      transform: rotate(22deg);
-    }
-
-    .cup .label {
-      position: absolute;
-      top: 120px;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      z-index: 2;
-    }
-
-    .cup .label b {
-      font-family: "Fraunces", serif;
-      font-weight: 700;
-      color: var(--cream-soft);
-      font-size: 1.15rem;
-      line-height: .88;
-      display: block;
-    }
-
-    .cup .label small {
-      font-family: "Caveat", cursive;
-      color: rgba(251, 248, 236, .8);
-      font-size: .7rem;
-    }
-
-    .float {
-      animation: bob 5s ease-in-out infinite;
-    }
-
-    @keyframes bob {
-
-      0%,
-      100% {
-        transform: translateY(0)
-      }
-
-      50% {
-        transform: translateY(-12px)
-      }
-    }
-
-    .sticker {
-      position: absolute;
-      font-family: "Caveat", cursive;
-      color: var(--espresso);
-      background: var(--mango);
-      padding: 6px 14px;
-      border-radius: 40px;
-      font-size: 1.15rem;
-      line-height: 1;
-      transform: rotate(-8deg);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, .3);
-      z-index: 4;
-    }
-
-    .hero-art .sticker {
-      top: 14px;
-      right: -6px;
-    }
-
-    section {
-      position: relative;
-    }
-
-    .pad {
-      padding: 96px 0;
-    }
-
-    .cream-panel {
-      background: var(--cream);
-      color: var(--ink);
-    }
-
-    .cream-panel h2,
-    .cream-panel h3 {
-      color: var(--ink);
-    }
-
-    .sec-head {
-      max-width: 640px;
-      margin-bottom: 54px;
-    }
-
-    .sec-head h2 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      margin: .18em 0 .35em;
-    }
-
-    .sec-head p {
-      font-size: 1.08rem;
-      color: rgba(42, 17, 8, .66);
-      margin: 0;
-    }
-
-    .on-dark .sec-head p {
-      color: var(--cream-dim);
-    }
-
-    .squig {
-      display: block;
-      width: 130px;
-      height: 12px;
-      margin-top: 6px;
-    }
-
-    .squig path {
-      stroke: var(--strawberry);
-      stroke-width: 4;
-      fill: none;
-      stroke-linecap: round;
-    }
-
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-    }
-
-    .pillar {
-      background: var(--cream-soft);
-      border: 1.5px solid rgba(42, 17, 8, .1);
-      border-radius: 22px;
-      padding: 32px 28px;
-      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
-    }
-
-    .pillar:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 40px rgba(52, 22, 11, .12);
-    }
-
-    .pillar .ico {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      font-size: 1.6rem;
-      margin-bottom: 18px;
-    }
-
-    .pillar:nth-child(1) .ico {
-      background: rgba(216, 92, 63, .16);
-    }
-
-    .pillar:nth-child(2) .ico {
-      background: rgba(138, 154, 71, .18);
-    }
-
-    .pillar:nth-child(3) .ico {
-      background: rgba(224, 164, 59, .2);
-    }
-
-    .pillar h3 {
-      font-size: 1.45rem;
-      margin-bottom: 10px;
-    }
-
-    .pillar p {
-      margin: 0;
-      color: rgba(42, 17, 8, .7);
-      font-size: 1rem;
-    }
-
-    .pillar .hand {
-      font-family: "Caveat", cursive;
-      font-size: 1.2rem;
-      color: var(--strawberry-deep);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .best-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-      margin-top: 10px;
-    }
-
-    .best-card {
-      background: var(--espresso-soft);
-      border: 1.5px solid rgba(244, 239, 214, .12);
-      border-radius: 26px;
-      padding: 34px;
-      display: flex;
-      gap: 26px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      transition: transform .3s var(--ease), border-color .3s var(--ease);
-    }
-
-    .best-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(216, 92, 63, .5);
-    }
-
-    .best-card .cup {
-      width: 130px;
-      height: 182px;
-      flex: none;
-      filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .4));
-    }
-
-    .best-card .cup .lid {
-      width: 112px;
-      height: 24px;
-    }
-
-    .best-card .cup .body {
-      width: 118px;
-      height: 160px;
-      top: 18px;
-    }
-
-    .best-card .cup .label {
-      top: 78px;
-    }
-
-    .best-card .cup .label b {
-      font-size: .85rem;
-    }
-
-    .best-card .cup .ice {
-      display: none;
-    }
-
-    .best-card .cup .straw {
-      height: 70px;
-      top: -30px;
-    }
-
-    .best-info {
-      flex: 1;
-    }
-
-    .best-tag {
-      font-family: "Caveat", cursive;
-      font-size: 1.15rem;
-      color: var(--mango);
-      display: inline-block;
-      transform: rotate(-3deg);
-    }
-
-    .best-card h3 {
-      font-size: 1.7rem;
-      color: var(--cream);
-      margin: 2px 0 6px;
-    }
-
-    .best-card .price {
-      font-weight: 700;
-      color: var(--strawberry);
-      font-size: 1.05rem;
-    }
-
-    .best-card .price span {
-      color: var(--cream-dim);
-      font-weight: 500;
-      font-size: .85rem;
-    }
-
-    .best-card blockquote {
-      margin: 14px 0 0;
-      font-size: .95rem;
-      color: var(--cream-dim);
-      font-style: italic;
-      border-left: 3px solid var(--strawberry);
-      padding-left: 12px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 38px;
-    }
-
-    .tab {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      padding: .7em 1.4em;
-      border-radius: 100px;
-      border: 2px solid rgba(42, 17, 8, .18);
-      background: transparent;
-      color: var(--ink);
-      transition: all .25s var(--ease);
-    }
-
-    .tab:hover {
-      border-color: var(--ink);
-    }
-
-    .tab.active {
-      background: var(--espresso);
-      color: var(--cream);
-      border-color: var(--espresso);
-    }
-
-    .tab .dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      margin-right: 7px;
-      vertical-align: middle;
-    }
-
-    .menu-panel {
-      display: none;
-      animation: fade .4s var(--ease);
-    }
-
-    .menu-panel.show {
-      display: block;
-    }
-
-    @keyframes fade {
-      from {
-        opacity: 0;
-        transform: translateY(8px)
-      }
-
-      to {
-        opacity: 1;
-        transform: none
-      }
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 56px;
-    }
-
-    .m-item {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding: 15px 0;
-      border-bottom: 1px dashed rgba(42, 17, 8, .2);
-    }
-
-    .m-name {
-      font-weight: 600;
-      font-size: 1.06rem;
-      color: var(--ink);
-    }
-
-    .m-flag {
-      font-family: "Caveat", cursive;
-      font-size: .95rem;
-      padding: 1px 9px;
-      border-radius: 20px;
-      line-height: 1.3;
-      margin-left: 6px;
-    }
-
-    .m-flag.best {
-      background: var(--mango);
-      color: var(--ink);
-    }
-
-    .m-flag.new {
-      background: var(--strawberry);
-      color: var(--cream-soft);
-    }
-
-    .m-dots {
-      flex: 1;
-      border-bottom: 1px dotted rgba(42, 17, 8, .28);
-      transform: translateY(-4px);
-      min-width: 18px;
-    }
-
-    .m-price {
-      font-weight: 700;
-      color: var(--strawberry-deep);
-      white-space: nowrap;
-      font-size: 1rem;
-      text-align: right;
-    }
-
-    .m-price small {
-      color: rgba(42, 17, 8, .5);
-      font-weight: 600;
-      font-size: .74rem;
-      letter-spacing: .04em;
-    }
-
-    .menu-note {
-      margin-top: 24px;
-      font-family: "Caveat", cursive;
-      font-size: 1.25rem;
-      color: var(--strawberry-deep);
-    }
-
-    .food-sub {
-      font-size: .9rem;
-      color: rgba(42, 17, 8, .6);
-      font-style: italic;
-      display: block;
-      margin-top: 2px;
-      font-weight: 400;
-    }
-
-    .rev-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 30px;
-      flex-wrap: wrap;
-      margin-bottom: 48px;
-    }
-
-    .score-card {
-      display: flex;
-      gap: 30px;
-      flex-wrap: wrap;
-    }
-
-    .score {
-      text-align: center;
-    }
-
-    .score b {
-      font-family: "Fraunces", serif;
-      font-size: 2.6rem;
-      color: var(--mango);
-      display: block;
-      line-height: 1;
-    }
-
-    .score small {
-      font-size: .82rem;
-      color: var(--cream-dim);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-
-    .rev-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .rev-card {
-      background: var(--espresso-soft);
-      border: 1px solid rgba(244, 239, 214, .1);
-      border-radius: 22px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      transition: transform .3s var(--ease);
-    }
-
-    .rev-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .rev-card .rstars {
-      color: var(--mango);
-      letter-spacing: 1px;
-      margin-bottom: 14px;
-    }
-
-    .rev-card p {
-      margin: 0 0 20px;
-      font-size: 1rem;
-      color: var(--cream);
-    }
-
-    .rev-who {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: auto;
-    }
-
-    .rev-av {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--strawberry);
-      display: grid;
-      place-items: center;
-      font-family: "Fraunces", serif;
-      font-weight: 700;
-      color: var(--cream-soft);
-      flex: none;
-    }
-
-    .rev-av.g2 {
-      background: var(--matcha);
-    }
-
-    .rev-av.g3 {
-      background: var(--mango);
-      color: var(--ink);
-    }
-
-    .rev-who b {
-      display: block;
-      font-size: .95rem;
-      color: var(--cream);
-    }
-
-    .rev-who small {
-      font-size: .8rem;
-      color: var(--cream-dim);
-    }
-
-    .visit-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 46px;
-      align-items: start;
-    }
-
-    .info-row {
-      display: flex;
-      gap: 16px;
-      padding: 20px 0;
-      border-bottom: 1px solid rgba(42, 17, 8, .12);
-    }
-
-    .info-row .ic {
-      font-size: 1.4rem;
-      width: 30px;
-      flex: none;
-    }
-
-    .info-row h4 {
-      font-family: "Fraunces", serif;
-      font-size: 1.15rem;
-      margin: 0 0 3px;
-      color: var(--ink);
-    }
-
-    .info-row p {
-      margin: 0;
-      color: rgba(42, 17, 8, .7);
-      font-size: .98rem;
-    }
-
-    .placeholder {
-      color: var(--strawberry-deep);
-      font-weight: 600;
-    }
-
-    .expect {
-      background: var(--espresso);
-      color: var(--cream);
-      border-radius: 26px;
-      padding: 38px;
-    }
-
-    .expect h3 {
-      color: var(--cream);
-      font-size: 1.6rem;
-      margin-bottom: 8px;
-    }
-
-    .expect .script {
-      color: var(--mango);
-      font-size: 1.3rem;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .chip {
-      background: var(--espresso-soft);
-      border: 1px solid rgba(244, 239, 214, .14);
-      padding: .5em 1em;
-      border-radius: 100px;
-      font-size: .9rem;
-      color: var(--cream-dim);
-    }
-
-    .chip b {
-      color: var(--cream);
-    }
-
-    .visit-cta {
-      margin-top: 26px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .photo-slot {
-      border: 2px dashed rgba(42, 17, 8, .28);
-      border-radius: 22px;
-      background: rgba(52, 22, 11, .04);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 40px 24px;
-      color: rgba(42, 17, 8, .55);
-      min-height: 200px;
-    }
-
-    .photo-slot .ic {
-      font-size: 2rem;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .photo-slot b {
-      display: block;
-      color: var(--ink);
-      font-family: "Fraunces", serif;
-      font-size: 1.1rem;
-      margin-bottom: 4px;
-    }
-
-    .photo-slot small {
-      font-size: .85rem;
-    }
-
-    footer {
-      background: var(--espresso-deep);
-      padding: 70px 0 36px;
-    }
-
-    .foot-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 48px;
-    }
-
-    .foot-brand {
-      font-family: "Fraunces", serif;
-      font-weight: 700;
-      font-size: 2.4rem;
-      color: var(--cream);
-      line-height: .85;
-    }
-
-    .foot-brand .dot {
-      color: var(--strawberry);
-    }
-
-    .foot-tag {
-      font-family: "Caveat", cursive;
-      font-size: 1.5rem;
-      color: var(--latte);
-      margin-top: 4px;
-    }
-
-    .foot-col h5 {
-      font-family: "Fraunces", serif;
-      font-size: 1.1rem;
-      margin: 0 0 14px;
-      color: var(--cream);
-    }
-
-    .foot-col a {
-      display: block;
-      color: var(--cream-dim);
-      font-size: .96rem;
-      padding: 5px 0;
-      transition: color .2s;
-    }
-
-    .foot-col a:hover {
-      color: var(--strawberry);
-    }
-
-    .foot-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-top: 26px;
-      border-top: 1px solid rgba(244, 239, 214, .12);
-      font-size: .85rem;
-      color: rgba(244, 239, 214, .55);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity .7s var(--ease), transform .7s var(--ease);
-    }
-
-    .reveal.in {
-      opacity: 1;
-      transform: none;
-    }
-
-    @media (max-width:900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .hero-art {
-        order: -1;
-        margin-bottom: 10px;
-      }
-
-      .pillars,
-      .rev-grid,
-      .best-grid,
-      .foot-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .menu-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .visit-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .foot-grid {
-        gap: 30px;
-      }
-    }
-
-    @media (max-width:680px) {
-      .nav-links {
-        position: fixed;
-        inset: 0 0 0 auto;
-        width: min(78vw, 320px);
-        background: var(--espresso-deep);
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 26px;
-        padding: 40px;
-        transform: translateX(100%);
-        transition: transform .4s var(--ease);
-        box-shadow: -20px 0 50px rgba(0, 0, 0, .4);
-      }
-
-      .nav-links.open {
-        transform: none;
-      }
-
-      .nav-toggle {
-        display: block;
-        z-index: 70;
-      }
-
-      .nav-open .nav-toggle span:nth-child(1) {
-        transform: translateY(7.5px) rotate(45deg);
-      }
-
-      .nav-open .nav-toggle span:nth-child(2) {
-        opacity: 0;
-      }
-
-      .nav-open .nav-toggle span:nth-child(3) {
-        transform: translateY(-7.5px) rotate(-45deg);
-      }
-
-      .pad {
-        padding: 70px 0;
-      }
-
-      .wrap {
-        padding: 0 20px;
-      }
-
-      .hero {
-        padding: 130px 0 60px;
-      }
-
-      .best-card {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .rev-top {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>kyodai. — satu cup, satu cerita</title>
+<meta name="description" content="Kyodai is a chill coffee spot made for lepak. Real coffee, honest prices, and a space young people actually love. Satu cup, satu cerita." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,400..600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --espresso:#2B1208;
+    --espresso-deep:#170A04;
+    --espresso-soft:#42210F;
+    --espresso-glow:#5A2C12;
+    --cream:#F4EFD6;
+    --cream-soft:#FBF8EC;
+    --cream-dim:#E4DCBE;
+    --strawberry:#D85C3F;
+    --strawberry-deep:#C0432B;
+    --matcha:#8A9A47;
+    --mango:#E0A43B;
+    --latte:#C9A77C;
+    --ink:#2A1108;
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    background:var(--espresso);
+    color:var(--cream);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none!important;transition:none!important;}
+  }
+
+  h1,h2,h3{font-family:"Fraunces",serif;font-weight:600;line-height:1.04;margin:0;letter-spacing:-.01em;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  .script{font-family:"Caveat",cursive;font-weight:600;}
+  .eyebrow{
+    font-family:"Caveat",cursive;font-size:1.45rem;color:var(--strawberry);
+    line-height:1;display:inline-block;transform:rotate(-3deg);
+  }
+  .eyebrow.on-cream{color:var(--strawberry-deep);}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:.55em;
+    font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:.98rem;
+    padding:.85em 1.5em;border-radius:100px;cursor:pointer;border:2px solid transparent;
+    transition:transform .25s var(--ease),background .25s var(--ease),color .25s var(--ease),box-shadow .25s var(--ease);
+    letter-spacing:.01em;position:relative;
+  }
+  .btn-primary{background:var(--strawberry);color:var(--cream-soft);}
+  .btn-primary:hover{background:var(--strawberry-deep);transform:translateY(-2px);box-shadow:0 10px 24px rgba(216,92,63,.35);}
+  .btn-ghost{background:transparent;color:var(--cream);border-color:rgba(244,239,214,.35);}
+  .btn-ghost:hover{border-color:var(--cream);transform:translateY(-2px);}
+  .btn-ghost.on-cream{color:var(--ink);border-color:rgba(42,17,8,.3);}
+  .btn-ghost.on-cream:hover{border-color:var(--ink);}
+  .btn .arr{transition:transform .25s var(--ease);}
+  .btn:hover .arr{transform:translateX(3px);}
+
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    transition:background .35s var(--ease),box-shadow .35s var(--ease),padding .35s var(--ease);
+    padding:18px 0;
+  }
+  nav.scrolled{background:rgba(23,10,4,.86);backdrop-filter:blur(14px) saturate(140%);padding:12px 0;box-shadow:0 6px 30px rgba(0,0,0,.3);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:"Fraunces",serif;font-weight:700;font-size:1.55rem;color:var(--cream);letter-spacing:-.02em;line-height:.9;}
+  .brand .dot{color:var(--strawberry);}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a.lk{font-weight:500;font-size:.96rem;color:var(--cream-dim);position:relative;transition:color .2s;}
+  .nav-links a.lk::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--strawberry);transition:width .25s var(--ease);}
+  .nav-links a.lk:hover{color:var(--cream);}
+  .nav-links a.lk:hover::after{width:100%;}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:6px;}
+  .nav-toggle span{display:block;width:26px;height:2.5px;background:var(--cream);margin:5px 0;border-radius:2px;transition:.3s var(--ease);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;padding:148px 0 70px;overflow:hidden;min-height:100vh;
+    display:flex;align-items:center;
+    background:
+      radial-gradient(ellipse 70% 50% at 72% 28%, rgba(216,92,63,.16), transparent 60%),
+      radial-gradient(ellipse 60% 60% at 15% 85%, rgba(138,154,71,.10), transparent 65%),
+      linear-gradient(165deg, var(--espresso) 0%, var(--espresso-deep) 70%);
+  }
+  .hero-noise{
+    position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  }
+  .bean-field{position:absolute;inset:0;z-index:1;pointer-events:none;}
+  .bean{
+    position:absolute;opacity:.5;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));
+    animation:drift 14s ease-in-out infinite;
+  }
+  .bean svg{display:block;}
+  @keyframes drift{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-14px,-22px) rotate(18deg)}}
+
+  .hero-grid{
+    position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;width:100%;
+  }
+  .hero-kicker{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .hero-kicker .pulse{width:8px;height:8px;border-radius:50%;background:var(--matcha);position:relative;flex:none;}
+  .hero-kicker .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--matcha);animation:pulse 2.2s ease-out infinite;}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+  .hero-kicker span{font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-dim);font-weight:600;}
+
+  .hero h1{font-size:clamp(2.7rem,6.2vw,5.1rem);color:var(--cream);}
+  .hero h1 .line{display:block;overflow:hidden;}
+  .hero h1 .line span{display:block;transform:translateY(110%);transition:transform .9s var(--ease-spring);}
+  .hero.loaded h1 .line span{transform:translateY(0);}
+  .hero h1 .line:nth-child(2) span{transition-delay:.1s;}
+  .hero h1 em{font-style:italic;color:var(--strawberry);position:relative;}
+
+  .hero-tag{font-family:"Caveat",cursive;font-size:clamp(1.7rem,3.6vw,2.3rem);color:var(--latte);margin:.5em 0 .35em;}
+  .hero-lede{font-size:1.08rem;color:var(--cream-dim);max-width:34ch;margin:0 0 1.8em;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-proof{display:flex;align-items:center;gap:18px;margin-top:36px;flex-wrap:wrap;}
+  .stars{color:var(--mango);letter-spacing:2px;font-size:1.1rem;}
+  .proof-txt{font-size:.92rem;color:var(--cream-dim);}
+  .proof-txt b{color:var(--cream);font-weight:700;}
+  .proof-div{width:1px;height:34px;background:rgba(244,239,214,.2);}
+
+  /* 3D stage */
+  .hero-stage{position:relative;height:min(540px,72vh);display:flex;align-items:center;justify-content:center;}
+  .stage-glow{
+    position:absolute;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle, rgba(216,92,63,.35), rgba(216,92,63,0) 70%);
+    filter:blur(10px);animation:glow-pulse 6s ease-in-out infinite;
+  }
+  @keyframes glow-pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+  #cupCanvas{position:relative;width:100%;height:100%;touch-action:none;cursor:grab;}
+  #cupCanvas:active{cursor:grabbing;}
+  #cupCanvas canvas{outline:none;}
+  .stage-hint{
+    position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+    font-size:.78rem;color:var(--cream-dim);display:flex;align-items:center;gap:7px;
+    opacity:.75;animation:fadeHint 5s ease-in-out infinite;white-space:nowrap;
+  }
+  @keyframes fadeHint{0%,100%{opacity:.3}50%{opacity:.85}}
+  .stage-sticker{
+    position:absolute;top:6%;right:-2%;font-family:"Caveat",cursive;color:var(--espresso);background:var(--mango);
+    padding:7px 16px;border-radius:40px;font-size:1.15rem;line-height:1;transform:rotate(-8deg);
+    box-shadow:0 8px 18px rgba(0,0,0,.3);z-index:4;animation:bobsticker 5s ease-in-out infinite;
+  }
+  @keyframes bobsticker{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-10px)}}
+
+  .flavor-switch{
+    position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+    display:flex;gap:10px;background:rgba(23,10,4,.55);backdrop-filter:blur(10px);
+    padding:8px;border-radius:100px;border:1px solid rgba(244,239,214,.12);z-index:5;
+  }
+  .flavor-dot{
+    width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;
+    transition:transform .25s var(--ease-spring),border-color .25s var(--ease);position:relative;
+  }
+  .flavor-dot:hover{transform:scale(1.1);}
+  .flavor-dot.active{border-color:var(--cream);transform:scale(1.12);}
+  .flavor-dot[data-flavor="latte"]{background:linear-gradient(160deg,#E9DBB6,#5A2E16);}
+  .flavor-dot[data-flavor="ichigo"]{background:linear-gradient(160deg,#F3C9CE,#7A2230);}
+  .flavor-dot[data-flavor="matcha"]{background:linear-gradient(160deg,#D7DE9A,#56631F);}
+  .flavor-label{
+    position:absolute;bottom:54px;left:50%;transform:translateX(-50%);
+    font-family:"Fraunces",serif;font-size:.95rem;color:var(--cream-soft);white-space:nowrap;
+    background:rgba(23,10,4,.7);padding:5px 14px;border-radius:30px;opacity:0;transition:opacity .3s var(--ease);
+  }
+  .flavor-switch:hover .flavor-label{opacity:1;}
+
+  .scroll-cue{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--cream-dim);font-size:.74rem;
+    letter-spacing:.08em;text-transform:uppercase;opacity:.7;
+  }
+  .scroll-cue .wheel{width:22px;height:36px;border:1.5px solid rgba(244,239,214,.4);border-radius:14px;position:relative;}
+  .scroll-cue .wheel::after{content:"";position:absolute;top:6px;left:50%;width:3px;height:7px;background:var(--cream);border-radius:2px;transform:translateX(-50%);animation:scrollDot 1.8s ease-in-out infinite;}
+  @keyframes scrollDot{0%{opacity:1;top:6px}80%{opacity:0;top:20px}100%{opacity:0;top:6px}}
+
+  /* ===== SHARED SECTION STYLES ===== */
+  section{position:relative;}
+  .pad{padding:96px 0;}
+  .cream-panel{background:var(--cream);color:var(--ink);}
+  .cream-panel h2,.cream-panel h3{color:var(--ink);}
+  .sec-head{max-width:640px;margin-bottom:54px;}
+  .sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem);margin:.18em 0 .35em;}
+  .sec-head p{font-size:1.08rem;color:rgba(42,17,8,.66);margin:0;}
+  .on-dark .sec-head p{color:var(--cream-dim);}
+
+  .squig{display:block;width:130px;height:12px;margin-top:6px;}
+  .squig path{stroke:var(--strawberry);stroke-width:4;fill:none;stroke-linecap:round;
+    stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset 1.1s var(--ease) .15s;}
+  .reveal.in .squig path{stroke-dashoffset:0;}
+
+  /* marquee ticker */
+  .ticker-wrap{background:var(--strawberry);overflow:hidden;padding:13px 0;position:relative;z-index:2;}
+  .ticker{display:flex;width:max-content;animation:ticker 26s linear infinite;}
+  .ticker span{
+    font-family:"Caveat",cursive;font-size:1.3rem;color:var(--cream-soft);padding:0 28px;white-space:nowrap;
+    display:flex;align-items:center;gap:28px;
+  }
+  .ticker span::after{content:"✦";font-family:sans-serif;opacity:.7;}
+  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .pillar{
+    background:var(--cream-soft);border:1.5px solid rgba(42,17,8,.1);border-radius:22px;padding:32px 28px;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease);transform-style:preserve-3d;
+  }
+  .pillar:hover{transform:translateY(-6px) rotateX(2deg);box-shadow:0 22px 44px rgba(52,22,11,.14);}
+  .pillar .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px;transition:transform .3s var(--ease-spring);}
+  .pillar:hover .ico{transform:scale(1.12) rotate(-6deg);}
+  .pillar:nth-child(1) .ico{background:rgba(216,92,63,.16);}
+  .pillar:nth-child(2) .ico{background:rgba(138,154,71,.18);}
+  .pillar:nth-child(3) .ico{background:rgba(224,164,59,.2);}
+  .pillar h3{font-size:1.45rem;margin-bottom:10px;}
+  .pillar p{margin:0;color:rgba(42,17,8,.7);font-size:1rem;}
+  .pillar .hand{font-family:"Caveat",cursive;font-size:1.2rem;color:var(--strawberry-deep);display:block;margin-bottom:2px;}
+
+  /* stat strip */
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;}
+  .stat{text-align:center;padding:22px 10px;border-radius:18px;background:rgba(244,239,214,.4);}
+  .stat b{font-family:"Fraunces",serif;font-size:clamp(1.8rem,3.4vw,2.5rem);color:var(--strawberry-deep);display:block;line-height:1;}
+  .stat small{font-size:.84rem;color:rgba(42,17,8,.6);}
+
+  .best-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:10px;}
+  .best-card{
+    background:var(--espresso-soft);border:1.5px solid rgba(244,239,214,.12);border-radius:26px;
+    padding:34px;display:flex;gap:26px;align-items:center;position:relative;overflow:hidden;
+    transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);
+  }
+  .best-card::before{
+    content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s var(--ease);
+    background:radial-gradient(circle at 30% 20%, rgba(216,92,63,.18), transparent 60%);
+  }
+  .best-card:hover{transform:translateY(-6px) scale(1.01);border-color:rgba(216,92,63,.5);box-shadow:0 26px 50px rgba(0,0,0,.35);}
+  .best-card:hover::before{opacity:1;}
+  .best-card .cup{width:130px;height:182px;flex:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4));position:relative;z-index:1;transition:transform .4s var(--ease-spring);}
+  .best-card:hover .cup{transform:translateY(-6px) rotate(-2deg);}
+  .best-card .cup .lid{width:112px;height:24px;}
+  .best-card .cup .body{width:118px;height:160px;top:18px;}
+  .best-card .cup .label{top:78px;}
+  .best-card .cup .label b{font-size:.85rem;}
+  .best-card .cup .ice{display:none;}
+  .best-card .cup .straw{height:70px;top:-30px;}
+  .best-info{flex:1;position:relative;z-index:1;}
+  .best-tag{font-family:"Caveat",cursive;font-size:1.15rem;color:var(--mango);display:inline-block;transform:rotate(-3deg);}
+  .best-card h3{font-size:1.7rem;color:var(--cream);margin:2px 0 6px;}
+  .best-card .price{font-weight:700;color:var(--strawberry);font-size:1.05rem;}
+  .best-card .price span{color:var(--cream-dim);font-weight:500;font-size:.85rem;}
+  .best-card blockquote{margin:14px 0 0;font-size:.95rem;color:var(--cream-dim);font-style:italic;border-left:3px solid var(--strawberry);padding-left:12px;}
+
+  .cup{
+    --milk:#E9DBB6;--brew:#5A2E16;
+    position:relative;width:200px;height:270px;filter:drop-shadow(0 24px 36px rgba(0,0,0,.4));
+  }
+  .cup .lid{
+    position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:170px;height:34px;border-radius:60px 60px 14px 14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(220,220,220,.28));
+    border:1px solid rgba(255,255,255,.45);
+  }
+  .cup .straw{
+    position:absolute;top:-44px;left:58%;width:13px;height:96px;border-radius:8px;
+    background:linear-gradient(90deg,var(--strawberry),var(--strawberry-deep));
+    transform:rotate(11deg);z-index:3;
+  }
+  .cup .body{
+    position:absolute;top:26px;left:50%;transform:translateX(-50%);
+    width:178px;height:240px;overflow:hidden;
+    clip-path:polygon(8% 0,92% 0,80% 100%,20% 100%);
+    background:linear-gradient(180deg,var(--milk) 0%,var(--milk) 38%,var(--brew) 58%,var(--brew) 100%);
+    border-left:2px solid rgba(255,255,255,.22);border-right:2px solid rgba(0,0,0,.08);
+  }
+  .cup .gloss{position:absolute;top:0;left:14%;width:14px;height:100%;background:rgba(255,255,255,.16);filter:blur(3px);}
+  .cup .label{position:absolute;top:120px;left:50%;transform:translateX(-50%);text-align:center;z-index:2;}
+  .cup .label b{font-family:"Fraunces",serif;font-weight:700;color:var(--cream-soft);font-size:1.15rem;line-height:.88;display:block;}
+  .cup .label small{font-family:"Caveat",cursive;color:rgba(251,248,236,.8);font-size:.7rem;}
+
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:38px;}
+  .tab{
+    font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:1rem;cursor:pointer;
+    padding:.7em 1.4em;border-radius:100px;border:2px solid rgba(42,17,8,.18);background:transparent;color:var(--ink);
+    transition:all .25s var(--ease);
+  }
+  .tab:hover{border-color:var(--ink);}
+  .tab.active{background:var(--espresso);color:var(--cream);border-color:var(--espresso);}
+  .tab .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+  .menu-panel{display:none;}
+  .menu-panel.show{display:block;animation:fade .45s var(--ease);}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;}
+  .m-item{display:flex;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px dashed rgba(42,17,8,.2);transition:padding-left .25s var(--ease),background .25s var(--ease);border-radius:6px;}
+  .m-item:hover{padding-left:8px;background:rgba(216,92,63,.06);}
+  .m-name{font-weight:600;font-size:1.06rem;color:var(--ink);}
+  .m-flag{font-family:"Caveat",cursive;font-size:.95rem;padding:1px 9px;border-radius:20px;line-height:1.3;margin-left:6px;}
+  .m-flag.best{background:var(--mango);color:var(--ink);}
+  .m-flag.new{background:var(--strawberry);color:var(--cream-soft);}
+  .m-dots{flex:1;border-bottom:1px dotted rgba(42,17,8,.28);transform:translateY(-4px);min-width:18px;}
+  .m-price{font-weight:700;color:var(--strawberry-deep);white-space:nowrap;font-size:1rem;text-align:right;}
+  .m-price small{color:rgba(42,17,8,.5);font-weight:600;font-size:.74rem;letter-spacing:.04em;}
+  .menu-note{margin-top:24px;font-family:"Caveat",cursive;font-size:1.25rem;color:var(--strawberry-deep);}
+  .food-sub{font-size:.9rem;color:rgba(42,17,8,.6);font-style:italic;display:block;margin-top:2px;font-weight:400;}
+
+  .rev-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px;}
+  .score-card{display:flex;gap:30px;flex-wrap:wrap;}
+  .score{text-align:center;}
+  .score b{font-family:"Fraunces",serif;font-size:2.6rem;color:var(--mango);display:block;line-height:1;}
+  .score small{font-size:.82rem;color:var(--cream-dim);text-transform:uppercase;letter-spacing:.08em;}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .rev-card{
+    background:var(--espresso-soft);border:1px solid rgba(244,239,214,.1);border-radius:22px;padding:28px;
+    display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .rev-card:hover{transform:translateY(-6px);box-shadow:0 20px 36px rgba(0,0,0,.3);}
+  .rev-card .rstars{color:var(--mango);letter-spacing:1px;margin-bottom:14px;}
+  .rev-card p{margin:0 0 20px;font-size:1rem;color:var(--cream);}
+  .rev-who{display:flex;align-items:center;gap:12px;margin-top:auto;}
+  .rev-av{width:42px;height:42px;border-radius:50%;background:var(--strawberry);display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:700;color:var(--cream-soft);flex:none;}
+  .rev-av.g2{background:var(--matcha);}
+  .rev-av.g3{background:var(--mango);color:var(--ink);}
+  .rev-who b{display:block;font-size:.95rem;color:var(--cream);}
+  .rev-who small{font-size:.8rem;color:var(--cream-dim);}
+
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;}
+  .info-row{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid rgba(42,17,8,.12);}
+  .info-row .ic{font-size:1.4rem;width:30px;flex:none;}
+  .info-row h4{font-family:"Fraunces",serif;font-size:1.15rem;margin:0 0 3px;color:var(--ink);}
+  .info-row p{margin:0;color:rgba(42,17,8,.7);font-size:.98rem;}
+  .placeholder{color:var(--strawberry-deep);font-weight:600;}
+  .expect{background:var(--espresso);color:var(--cream);border-radius:26px;padding:38px;position:relative;overflow:hidden;}
+  .expect::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0%, rgba(216,92,63,.25), transparent 55%);}
+  .expect h3{color:var(--cream);font-size:1.6rem;margin-bottom:8px;position:relative;}
+  .expect .script{color:var(--mango);font-size:1.3rem;position:relative;}
+  .expect p{position:relative;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;}
+  .chip{background:var(--espresso-soft);border:1px solid rgba(244,239,214,.14);padding:.5em 1em;border-radius:100px;font-size:.9rem;color:var(--cream-dim);transition:transform .2s var(--ease),border-color .2s var(--ease);}
+  .chip:hover{transform:translateY(-2px);border-color:var(--strawberry);}
+  .chip b{color:var(--cream);}
+  .visit-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;}
+
+  .photo-slot{
+    border:2px dashed rgba(42,17,8,.28);border-radius:22px;background:rgba(52,22,11,.04);
+    display:grid;place-items:center;text-align:center;padding:40px 24px;color:rgba(42,17,8,.55);min-height:200px;
+  }
+  .photo-slot .ic{font-size:2rem;display:block;margin-bottom:8px;}
+  .photo-slot b{display:block;color:var(--ink);font-family:"Fraunces",serif;font-size:1.1rem;margin-bottom:4px;}
+  .photo-slot small{font-size:.85rem;}
+
+  footer{background:var(--espresso-deep);padding:70px 0 36px;position:relative;overflow:hidden;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+  .foot-brand{font-family:"Fraunces",serif;font-weight:700;font-size:2.4rem;color:var(--cream);line-height:.85;}
+  .foot-brand .dot{color:var(--strawberry);}
+  .foot-tag{font-family:"Caveat",cursive;font-size:1.5rem;color:var(--latte);margin-top:4px;}
+  .foot-col h5{font-family:"Fraunces",serif;font-size:1.1rem;margin:0 0 14px;color:var(--cream);}
+  .foot-col a{display:block;color:var(--cream-dim);font-size:.96rem;padding:5px 0;transition:color .2s;}
+  .foot-col a:hover{color:var(--strawberry);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(244,239,214,.12);font-size:.85rem;color:rgba(244,239,214,.55);}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:6px;}
+    .hero-stage{order:-1;height:380px;margin-bottom:6px;}
+    .pillars,.rev-grid,.best-grid,.foot-grid{grid-template-columns:1fr;}
+    .stat-strip{grid-template-columns:repeat(2,1fr);}
+    .menu-grid{grid-template-columns:1fr;gap:0;}
+    .visit-grid{grid-template-columns:1fr;gap:30px;}
+    .foot-grid{gap:30px;}
+  }
+  @media (max-width:680px){
+    .nav-links{
+      position:fixed;inset:0 0 0 auto;width:min(78vw,320px);background:var(--espresso-deep);
+      flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;padding:40px;
+      transform:translateX(100%);transition:transform .4s var(--ease);box-shadow:-20px 0 50px rgba(0,0,0,.4);
+    }
+    .nav-links.open{transform:none;}
+    .nav-toggle{display:block;z-index:70;}
+    .nav-open .nav-toggle span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+    .nav-open .nav-toggle span:nth-child(2){opacity:0;}
+    .nav-open .nav-toggle span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+    .pad{padding:70px 0;}
+    .wrap{padding:0 20px;}
+    .hero{padding:120px 0 50px;}
+    .best-card{flex-direction:column;text-align:center;}
+    .rev-top{flex-direction:column;align-items:flex-start;}
+    .scroll-cue{display:none;}
+  }
+</style>
 </head>
-
 <body class="on-dark">
 
   <nav id="nav">
@@ -1226,13 +418,18 @@
   </nav>
 
   <header class="hero" id="top">
+    <div class="hero-noise"></div>
+    <div class="bean-field" id="beanField"></div>
+
     <div class="wrap hero-grid">
       <div class="hero-copy reveal">
-        <span class="eyebrow">welcome to kyodai.</span>
-        <h1>Every cup carries a <em>story.</em></h1>
+        <div class="hero-kicker"><span class="pulse"></span><span>open now · made for lepak</span></div>
+        <h1>
+          <span class="line"><span>Every cup carries</span></span>
+          <span class="line"><span>a <em>story.</em></span></span>
+        </h1>
         <p class="hero-tag">satu cup, satu cerita</p>
-        <p class="hero-lede">A chill little coffee spot made for lepak, good talks, and unhurried afternoons. Real
-          coffee, honest prices — and a crew that treats you like a regular from day one.</p>
+        <p class="hero-lede">A chill little coffee spot made for lepak, good talks, and unhurried afternoons. Real coffee, honest prices — and a crew that treats you like a regular from day one.</p>
         <div class="hero-cta">
           <a href="#menu" class="btn btn-primary">See the menu <span class="arr">→</span></a>
           <a href="#visit" class="btn btn-ghost">Find us</a>
@@ -1246,39 +443,43 @@
           <div class="proof-txt">Food <b>5</b> · Service <b>5</b> · Vibe <b>5</b></div>
         </div>
       </div>
-      <div class="hero-art reveal">
-        <div class="cup float" style="--milk:#E9DBB6;--brew:#5A2E16;">
-          <div class="straw"></div>
-          <div class="lid"></div>
-          <div class="body">
-            <div class="gloss"></div>
-          </div>
-          <div class="ice"><i></i><i></i><i></i></div>
-          <div class="label"><b>kyo dai.</b><small>satu cup satu cerita</small></div>
+
+      <div class="hero-stage reveal">
+        <div class="stage-glow"></div>
+        <div id="cupCanvas"></div>
+        <span class="stage-sticker">drag me!</span>
+        <div class="flavor-switch" id="flavorSwitch">
+          <span class="flavor-label" id="flavorLabel">Irish Creamy Latte</span>
+          <div class="flavor-dot active" data-flavor="latte" data-name="Irish Creamy Latte" title="Irish Creamy Latte"></div>
+          <div class="flavor-dot" data-flavor="ichigo" data-name="Kyodai Ichigo Choc" title="Kyodai Ichigo Choc"></div>
+          <div class="flavor-dot" data-flavor="matcha" data-name="Matcha Ichigo" title="Matcha Ichigo"></div>
         </div>
-        <span class="sticker">best seller!</span>
       </div>
     </div>
+
+    <div class="scroll-cue"><span>scroll</span><div class="wheel"></div></div>
   </header>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span><span>satu cup, satu cerita</span><span>real coffee, honest prices</span><span>made for lepak</span><span>kyo.dai · KL's favourite corner</span><span>satu cup, satu cerita</span><span>real coffee, honest prices</span><span>made for lepak</span><span>kyo.dai · KL's favourite corner</span></span>
+    </div>
+  </div>
 
   <section class="pad cream-panel" id="story">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow on-cream">why people stay</span>
         <h2>More than coffee. It's a place to belong.</h2>
-        <svg class="squig" viewBox="0 0 130 12">
-          <path d="M2 8 Q 22 1, 42 7 T 82 7 T 128 5" />
-        </svg>
-        <p>Kyodai started with one simple idea: a warm corner where anyone can pull up a chair, slow down, and feel at
-          home. The team is young, the playlist is easy, and the door's always open.</p>
+        <svg class="squig" viewBox="0 0 130 12"><path d="M2 8 Q 22 1, 42 7 T 82 7 T 128 5"/></svg>
+        <p>Kyodai started with one simple idea: a warm corner where anyone can pull up a chair, slow down, and feel at home. The team is young, the playlist is easy, and the door's always open.</p>
       </div>
       <div class="pillars">
         <div class="pillar reveal">
           <div class="ico">☕</div>
           <span class="hand">made with care</span>
           <h3>Coffee worth the visit</h3>
-          <p>Carefully pulled espresso and creamy lattes — our Irish Creamy Latte is the one regulars keep coming back
-            for.</p>
+          <p>Carefully pulled espresso and creamy lattes — our Irish Creamy Latte is the one regulars keep coming back for.</p>
         </div>
         <div class="pillar reveal">
           <div class="ico">🪴</div>
@@ -1293,6 +494,12 @@
           <p>Drinks from RM 8.90 and real meals from RM 3. What you see on the menu is what you pay — always.</p>
         </div>
       </div>
+      <div class="stat-strip reveal">
+        <div class="stat"><b data-count="5">0</b><small>Google rating</small></div>
+        <div class="stat"><b data-count="30" data-suffix="+">0</b><small>Menu items</small></div>
+        <div class="stat"><b data-count="3" data-prefix="RM ">0</b><small>Food from</small></div>
+        <div class="stat"><b data-count="9" data-suffix="+">0</b><small>Group friendly</small></div>
+      </div>
     </div>
   </section>
 
@@ -1306,11 +513,8 @@
       <div class="best-grid">
         <div class="best-card reveal">
           <div class="cup" style="--milk:#EBDDBA;--brew:#4A2614;">
-            <div class="straw"></div>
-            <div class="lid"></div>
-            <div class="body">
-              <div class="gloss"></div>
-            </div>
+            <div class="straw"></div><div class="lid"></div>
+            <div class="body"><div class="gloss"></div></div>
             <div class="label"><b>kyo dai.</b></div>
           </div>
           <div class="best-info">
@@ -1322,19 +526,15 @@
         </div>
         <div class="best-card reveal">
           <div class="cup" style="--milk:#EBB6BE;--brew:#4A2418;">
-            <div class="straw"></div>
-            <div class="lid"></div>
-            <div class="body">
-              <div class="gloss"></div>
-            </div>
+            <div class="straw"></div><div class="lid"></div>
+            <div class="body"><div class="gloss"></div></div>
             <div class="label"><b>kyo dai.</b></div>
           </div>
           <div class="best-info">
             <span class="best-tag">★ best seller</span>
             <h3>Kyodai Ichigo Choc</h3>
             <div class="price">ICE 12.9 <span>RM</span></div>
-            <blockquote>"Even the non-coffee options are delicious — strawberry &amp; chocolate done right."
-            </blockquote>
+            <blockquote>"Even the non-coffee options are delicious — strawberry &amp; chocolate done right."</blockquote>
           </div>
         </div>
       </div>
@@ -1351,89 +551,55 @@
 
       <div class="tabs reveal">
         <button class="tab active" data-tab="coffee"><span class="dot" style="background:#5A2E16"></span>Coffee</button>
-        <button class="tab" data-tab="noncoffee"><span class="dot"
-            style="background:var(--strawberry)"></span>Non-Coffee</button>
+        <button class="tab" data-tab="noncoffee"><span class="dot" style="background:var(--strawberry)"></span>Non-Coffee</button>
         <button class="tab" data-tab="food"><span class="dot" style="background:var(--matcha)"></span>Food</button>
       </div>
 
       <div class="menu-panel show" id="coffee">
         <div class="menu-grid">
-          <div class="m-item"><span class="m-name">Americano</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 8.9 · <small>ICE</small> 9.9</span></div>
-          <div class="m-item"><span class="m-name">Latte</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 9.9 · <small>ICE</small> 10.9</span></div>
-          <div class="m-item"><span class="m-name">Mocha</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
-          <div class="m-item"><span class="m-name">Vanilla Latte</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
-          <div class="m-item"><span class="m-name">Salted Caramel Latte</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
-          <div class="m-item"><span class="m-name">Irish Creamy Latte<span class="m-flag best">best</span></span><span
-              class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
-          <div class="m-item"><span class="m-name">Spanish Latte</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
-          <div class="m-item"><span class="m-name">Caramel Macchiato</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
-          <div class="m-item"><span class="m-name">Hazelnut Latte</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
-          <div class="m-item"><span class="m-name">Dirty Strawberry</span><span class="m-dots"></span><span
-              class="m-price"><small>ICE</small> 12.9</span></div>
-          <div class="m-item"><span class="m-name">Dirty Mango</span><span class="m-dots"></span><span
-              class="m-price"><small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Americano</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 8.9 · <small>ICE</small> 9.9</span></div>
+          <div class="m-item"><span class="m-name">Latte</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 9.9 · <small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Mocha</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Vanilla Latte</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Salted Caramel Latte</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Irish Creamy Latte<span class="m-flag best">best</span></span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Spanish Latte</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Caramel Macchiato</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Hazelnut Latte</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Dirty Strawberry</span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Dirty Mango</span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 12.9</span></div>
         </div>
       </div>
 
       <div class="menu-panel" id="noncoffee">
         <div class="menu-grid">
-          <div class="m-item"><span class="m-name">Chocolate</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
-          <div class="m-item"><span class="m-name">Hazelnut Choc</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 11.9 · <small>ICE</small> 12.9</span></div>
-          <div class="m-item"><span class="m-name">Kyodai Ichigo Choc<span class="m-flag best">best</span></span><span
-              class="m-dots"></span><span class="m-price"><small>ICE</small> 12.9</span></div>
-          <div class="m-item"><span class="m-name">Ichigo Latte</span><span class="m-dots"></span><span
-              class="m-price"><small>ICE</small> 10.9</span></div>
-          <div class="m-item"><span class="m-name">Mango Latte</span><span class="m-dots"></span><span
-              class="m-price"><small>ICE</small> 10.9</span></div>
-          <div class="m-item"><span class="m-name">Matcha Latte</span><span class="m-dots"></span><span
-              class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
-          <div class="m-item"><span class="m-name">Matcha Ichigo</span><span class="m-dots"></span><span
-              class="m-price"><small>ICE</small> 12.9</span></div>
-          <div class="m-item"><span class="m-name">Matcha Choc</span><span class="m-dots"></span><span
-              class="m-price"><small>ICE</small> 12.9</span></div>
-          <div class="m-item"><span class="m-name">Matcha Mango</span><span class="m-dots"></span><span
-              class="m-price"><small>ICE</small> 13.9</span></div>
-          <div class="m-item"><span class="m-name">Ichigo Spark<span class="m-flag new">new</span></span><span
-              class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
-          <div class="m-item"><span class="m-name">Mango Spark<span class="m-flag new">new</span></span><span
-              class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
-          <div class="m-item"><span class="m-name">Blueberry Spark<span class="m-flag new">new</span></span><span
-              class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Chocolate</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Hazelnut Choc</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 11.9 · <small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Kyodai Ichigo Choc<span class="m-flag best">best</span></span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Ichigo Latte</span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Mango Latte</span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Matcha Latte</span><span class="m-dots"></span><span class="m-price"><small>HOT</small> 10.9 · <small>ICE</small> 11.9</span></div>
+          <div class="m-item"><span class="m-name">Matcha Ichigo</span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Matcha Choc</span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 12.9</span></div>
+          <div class="m-item"><span class="m-name">Matcha Mango</span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 13.9</span></div>
+          <div class="m-item"><span class="m-name">Ichigo Spark<span class="m-flag new">new</span></span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Mango Spark<span class="m-flag new">new</span></span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
+          <div class="m-item"><span class="m-name">Blueberry Spark<span class="m-flag new">new</span></span><span class="m-dots"></span><span class="m-price"><small>ICE</small> 10.9</span></div>
         </div>
       </div>
 
       <div class="menu-panel" id="food">
         <div class="menu-grid">
-          <div class="m-item"><span class="m-name">Nasi Lemak Bunjut<span class="food-sub">+ Telur Mata RM 1.50 ·
-                Chicken Popcorn RM 3.00</span></span><span class="m-dots"></span><span class="m-price">3.00</span></div>
-          <div class="m-item"><span class="m-name">Indomie Telur</span><span class="m-dots"></span><span
-              class="m-price">5.00</span></div>
-          <div class="m-item"><span class="m-name">Indomie Chicken Popcorn</span><span class="m-dots"></span><span
-              class="m-price">7.00</span></div>
-          <div class="m-item"><span class="m-name">Indomie Special<span class="food-sub">Telur + Chicken
-                Popcorn</span></span><span class="m-dots"></span><span class="m-price">8.50</span></div>
-          <div class="m-item"><span class="m-name">Omori Telur</span><span class="m-dots"></span><span
-              class="m-price">9.50</span></div>
-          <div class="m-item"><span class="m-name">Omori Chicken Popcorn</span><span class="m-dots"></span><span
-              class="m-price">14.50</span></div>
-          <div class="m-item"><span class="m-name">Omori Special<span class="food-sub">Double portion
-                Indomie</span></span><span class="m-dots"></span><span class="m-price">16.50</span></div>
-          <div class="m-item"><span class="m-name">Ramen Telur</span><span class="m-dots"></span><span
-              class="m-price">10.50</span></div>
-          <div class="m-item"><span class="m-name">Ramen Chicken Popcorn</span><span class="m-dots"></span><span
-              class="m-price">13.50</span></div>
-          <div class="m-item"><span class="m-name">Ramen Special<span class="food-sub">2 flavours — Original &amp;
-                Carbonara</span></span><span class="m-dots"></span><span class="m-price">15.50</span></div>
+          <div class="m-item"><span class="m-name">Nasi Lemak Bunjut<span class="food-sub">+ Telur Mata RM 1.50 · Chicken Popcorn RM 3.00</span></span><span class="m-dots"></span><span class="m-price">3.00</span></div>
+          <div class="m-item"><span class="m-name">Indomie Telur</span><span class="m-dots"></span><span class="m-price">5.00</span></div>
+          <div class="m-item"><span class="m-name">Indomie Chicken Popcorn</span><span class="m-dots"></span><span class="m-price">7.00</span></div>
+          <div class="m-item"><span class="m-name">Indomie Special<span class="food-sub">Telur + Chicken Popcorn</span></span><span class="m-dots"></span><span class="m-price">8.50</span></div>
+          <div class="m-item"><span class="m-name">Omori Telur</span><span class="m-dots"></span><span class="m-price">9.50</span></div>
+          <div class="m-item"><span class="m-name">Omori Chicken Popcorn</span><span class="m-dots"></span><span class="m-price">14.50</span></div>
+          <div class="m-item"><span class="m-name">Omori Special<span class="food-sub">Double portion Indomie</span></span><span class="m-dots"></span><span class="m-price">16.50</span></div>
+          <div class="m-item"><span class="m-name">Ramen Telur</span><span class="m-dots"></span><span class="m-price">10.50</span></div>
+          <div class="m-item"><span class="m-name">Ramen Chicken Popcorn</span><span class="m-dots"></span><span class="m-price">13.50</span></div>
+          <div class="m-item"><span class="m-name">Ramen Special<span class="food-sub">2 flavours — Original &amp; Carbonara</span></span><span class="m-dots"></span><span class="m-price">15.50</span></div>
         </div>
         <p class="menu-note">All food prices in RM · ask the crew about today's specials ✦</p>
       </div>
@@ -1458,8 +624,7 @@
       <div class="rev-grid">
         <div class="rev-card reveal">
           <div class="rstars">★★★★★</div>
-          <p>"The vibe is amazing 🔥 Their Irish Latte is seriously so good — creamy, well-balanced, and not too sweet.
-            The place is super chill too, perfect for lepak. Definitely coming again."</p>
+          <p>"The vibe is amazing 🔥 Their Irish Latte is seriously so good — creamy, well-balanced, and not too sweet. The place is super chill too, perfect for lepak. Definitely coming again."</p>
           <div class="rev-who">
             <div class="rev-av">S</div>
             <div><b>Syahir Aiman</b><small>Google review</small></div>
@@ -1467,8 +632,7 @@
         </div>
         <div class="rev-card reveal">
           <div class="rstars">★★★★★</div>
-          <p>"The coffee is delicious, even the non-coffee options are delicious too 🥳 The food is also top-notch, and
-            it's truly a place for young people. The vendors are young too. Keep it up 👏"</p>
+          <p>"The coffee is delicious, even the non-coffee options are delicious too 🥳 The food is also top-notch, and it's truly a place for young people. The vendors are young too. Keep it up 👏"</p>
           <div class="rev-who">
             <div class="rev-av g2">E</div>
             <div><b>Effie Amri Abdul Majid</b><small>Local Guide</small></div>
@@ -1476,8 +640,7 @@
         </div>
         <div class="rev-card reveal">
           <div class="rstars">★★★★★</div>
-          <p>"Food: 5 · Service: 5 · Atmosphere: 5. A spot that gets it right across the board — exactly what you want
-            for a quiet dine-in."</p>
+          <p>"Food: 5 · Service: 5 · Atmosphere: 5. A spot that gets it right across the board — exactly what you want for a quiet dine-in."</p>
           <div class="rev-who">
             <div class="rev-av g3">M</div>
             <div><b>Mikail Isaac</b><small>Google review</small></div>
@@ -1498,31 +661,19 @@
         <div class="reveal">
           <div class="info-row">
             <span class="ic">📍</span>
-            <div>
-              <h4>Where to find us</h4>
-              <p class="placeholder">[ Add your full address here ]</p>
-            </div>
+            <div><h4>Where to find us</h4><p class="placeholder">[ Add your full address here ]</p></div>
           </div>
           <div class="info-row">
             <span class="ic">🕒</span>
-            <div>
-              <h4>Opening hours</h4>
-              <p class="placeholder">[ e.g. Mon–Sun · 10:00am – 11:00pm ]</p>
-            </div>
+            <div><h4>Opening hours</h4><p class="placeholder">[ e.g. Mon–Sun · 10:00am – 11:00pm ]</p></div>
           </div>
           <div class="info-row">
             <span class="ic">📞</span>
-            <div>
-              <h4>Call or WhatsApp</h4>
-              <p class="placeholder">[ Add your phone number ]</p>
-            </div>
+            <div><h4>Call or WhatsApp</h4><p class="placeholder">[ Add your phone number ]</p></div>
           </div>
           <div class="info-row">
             <span class="ic">📷</span>
-            <div>
-              <h4>Follow the daily story</h4>
-              <p>Instagram <b>@kyodaicoffeei</b> · TikTok <b>@kyodaicoffee</b></p>
-            </div>
+            <div><h4>Follow the daily story</h4><p>Instagram <b>@kyodaicoffeei</b> · TikTok <b>@kyodaicoffee</b></p></div>
           </div>
           <div class="visit-cta">
             <a href="#" class="btn btn-primary">Get directions <span class="arr">→</span></a>
@@ -1534,8 +685,7 @@
           <div class="expect">
             <span class="script">what to expect</span>
             <h3>Easy, affordable, made for company</h3>
-            <p style="color:var(--cream-dim);margin:.4em 0 0;">Dine in, take it slow, and bring the whole gang — we're
-              set up for groups big and small.</p>
+            <p style="color:var(--cream-dim);margin:.4em 0 0;">Dine in, take it slow, and bring the whole gang — we're set up for groups big and small.</p>
             <div class="chips">
               <span class="chip"><b>Dine-in</b> welcome</span>
               <span class="chip"><b>RM 1–20</b> per person</span>
@@ -1562,8 +712,7 @@
         <div>
           <div class="foot-brand">kyo<span class="dot">.</span>dai</div>
           <div class="foot-tag">satu cup satu cerita</div>
-          <p style="color:rgba(244,239,214,.6);max-width:30ch;margin-top:14px;">One cup, one story. Come write yours
-            with us.</p>
+          <p style="color:rgba(244,239,214,.6);max-width:30ch;margin-top:14px;">One cup, one story. Come write yours with us.</p>
         </div>
         <div class="foot-col">
           <h5>Explore</h5>
@@ -1587,35 +736,346 @@
     </div>
   </footer>
 
-  <script>
-    const nav = document.getElementById('nav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
-    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+  // ---------- NAV ----------
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
 
-    const toggle = document.getElementById('navToggle');
-    const links = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => {
-      links.classList.toggle('open');
-      document.body.classList.toggle('nav-open');
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    links.classList.toggle('open');
+    document.body.classList.toggle('nav-open');
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open'); document.body.classList.remove('nav-open');
+  }));
+
+  // ---------- MENU TABS ----------
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('show'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('show');
     });
-    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      links.classList.remove('open'); document.body.classList.remove('nav-open');
-    }));
+  });
 
-    document.querySelectorAll('.tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('show'));
-        tab.classList.add('active');
-        document.getElementById(tab.dataset.tab).classList.add('show');
+  // ---------- SCROLL REVEAL ----------
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---------- ANIMATED STAT COUNTERS ----------
+  const counters = document.querySelectorAll('.stat b[data-count]');
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      countIO.unobserve(e.target);
+      const el = e.target;
+      const target = parseFloat(el.dataset.count);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const isFloat = target % 1 !== 0;
+      let cur = 0;
+      const dur = 1100;
+      const start = performance.now();
+      function step(now){
+        const p = Math.min(1,(now-start)/dur);
+        const eased = 1 - Math.pow(1-p,3);
+        cur = target*eased;
+        el.textContent = prefix + (isFloat ? cur.toFixed(1) : Math.round(cur)) + suffix;
+        if (p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.4});
+  counters.forEach(c => countIO.observe(c));
+
+  // ---------- AMBIENT COFFEE BEAN PARTICLES (hero background) ----------
+  (function beans(){
+    const field = document.getElementById('beanField');
+    if (!field) return;
+    const beanSVG = `<svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="11" cy="8" rx="10.5" ry="7.5" fill="#5A2E16"/>
+      <path d="M11 1 C 9 5, 9 11, 11 15" stroke="#2B1208" stroke-width="1.4" fill="none"/>
+    </svg>`;
+    const n = window.innerWidth < 760 ? 6 : 11;
+    for (let i=0;i<n;i++){
+      const d = document.createElement('div');
+      d.className = 'bean';
+      d.innerHTML = beanSVG;
+      const size = 0.5 + Math.random()*0.9;
+      d.style.left = (Math.random()*100)+'%';
+      d.style.top = (Math.random()*100)+'%';
+      d.style.transform = `scale(${size}) rotate(${Math.random()*360}deg)`;
+      d.style.animationDuration = (10+Math.random()*10)+'s';
+      d.style.animationDelay = (Math.random()*-12)+'s';
+      field.appendChild(d);
+    }
+  })();
+
+  // ---------- HERO TITLE LOAD-IN ----------
+  window.addEventListener('load', () => {
+    requestAnimationFrame(()=> document.querySelector('.hero').classList.add('loaded'));
+  });
+
+  // =====================================================================
+  // 3D CUP — Three.js interactive drag-to-rotate hero centerpiece
+  // =====================================================================
+  (function initCup(){
+    const mount = document.getElementById('cupCanvas');
+    if (!mount || typeof THREE === 'undefined') return;
+
+    const FLAVORS = {
+      latte:  { milk:0xE9DBB6, brew:0x5A2E16, name:'Irish Creamy Latte' },
+      ichigo: { milk:0xF3C9CE, brew:0x7A2230, name:'Kyodai Ichigo Choc' },
+      matcha: { milk:0xD7DE9A, brew:0x56631F, name:'Matcha Ichigo' }
+    };
+    let current = 'latte';
+
+    let w = mount.clientWidth, h = mount.clientHeight;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, w/h, 0.1, 100);
+    camera.position.set(0, 0.4, 9);
+
+    const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.setSize(w,h);
+    renderer.setClearColor(0x000000,0);
+    if (renderer.outputColorSpace !== undefined) renderer.outputColorSpace = THREE.SRGBColorSpace;
+    mount.appendChild(renderer.domElement);
+
+    // lights
+    scene.add(new THREE.AmbientLight(0xfff1de, 0.55));
+    const key = new THREE.DirectionalLight(0xffe8c8, 1.1);
+    key.position.set(4,6,6); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xd85c3f, 0.7);
+    rim.position.set(-5,2,-4); scene.add(rim);
+    const fillL = new THREE.PointLight(0xe0a43b, 0.5, 20);
+    fillL.position.set(-3,-2,4); scene.add(fillL);
+
+    const cupGroup = new THREE.Group();
+    scene.add(cupGroup);
+
+    // --- cup body (tapered cylinder, translucent-ish plastic look) ---
+    const bodyGeo = new THREE.CylinderGeometry(1.55, 1.3, 3.5, 48, 1, true);
+    const bodyMat = new THREE.MeshPhysicalMaterial({
+      color:0xffffff, transparent:true, opacity:0.16, roughness:0.08, metalness:0,
+      transmission:0.85, thickness:0.6, clearcoat:1, side:THREE.DoubleSide
+    });
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    cupGroup.add(body);
+
+    // --- liquid (two-tone: milk top, brew bottom) ---
+    const milkGeo = new THREE.CylinderGeometry(1.42, 1.34, 1.25, 48);
+    const milkMat = new THREE.MeshStandardMaterial({ color:FLAVORS.latte.milk, roughness:0.35 });
+    const milk = new THREE.Mesh(milkGeo, milkMat);
+    milk.position.y = 0.62;
+    cupGroup.add(milk);
+
+    const brewGeo = new THREE.CylinderGeometry(1.34, 1.22, 1.95, 48);
+    const brewMat = new THREE.MeshStandardMaterial({ color:FLAVORS.latte.brew, roughness:0.4 });
+    const brew = new THREE.Mesh(brewGeo, brewMat);
+    brew.position.y = -0.62;
+    cupGroup.add(brew);
+
+    // --- ice cubes ---
+    const iceMat = new THREE.MeshPhysicalMaterial({ color:0xffffff, transparent:true, opacity:0.5, roughness:0.05, transmission:0.9, thickness:0.4 });
+    const iceGroup = new THREE.Group();
+    const icePositions = [
+      [0.5, 1.1, 0.3, 0.5], [-0.4, 1.25, -0.2, 0.4], [0.1, 1.0, -0.6, 0.45], [-0.6, 0.95, 0.5, 0.38]
+    ];
+    icePositions.forEach(([x,y,z,s])=>{
+      const cube = new THREE.Mesh(new THREE.BoxGeometry(s,s,s), iceMat);
+      cube.position.set(x,y,z);
+      cube.rotation.set(Math.random(),Math.random(),Math.random());
+      iceGroup.add(cube);
+    });
+    cupGroup.add(iceGroup);
+
+    // --- lid ---
+    const lidGeo = new THREE.CylinderGeometry(1.65, 1.6, 0.32, 48);
+    const lidMat = new THREE.MeshStandardMaterial({ color:0xffffff, transparent:true, opacity:0.55, roughness:0.2 });
+    const lid = new THREE.Mesh(lidGeo, lidMat);
+    lid.position.y = 1.95;
+    cupGroup.add(lid);
+    const domeGeo = new THREE.SphereGeometry(1.5, 32, 16, 0, Math.PI*2, 0, Math.PI/2.4);
+    const dome = new THREE.Mesh(domeGeo, lidMat);
+    dome.position.y = 1.95;
+    cupGroup.add(dome);
+
+    // --- straw ---
+    const strawMat = new THREE.MeshStandardMaterial({ color:0xD85C3F, roughness:0.4 });
+    const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,4.4,16), strawMat);
+    straw.position.set(0.55, 1.3, 0.15);
+    straw.rotation.z = 0.18;
+    straw.rotation.x = -0.06;
+    cupGroup.add(straw);
+
+    // --- label band ---
+    const labelMat = new THREE.MeshStandardMaterial({ color:0x2B1208, roughness:0.6 });
+    const label = new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.42,0.85,48,1,true), labelMat);
+    label.position.y = -0.05;
+    cupGroup.add(label);
+
+    // canvas-drawn label text texture
+    function makeLabelTexture(){
+      const c = document.createElement('canvas'); c.width=512; c.height=180;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#2B1208'; ctx.fillRect(0,0,512,180);
+      ctx.fillStyle = '#FBF8EC';
+      ctx.font = '700 56px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('kyo dai.', 256, 95);
+      ctx.font = '400 28px Georgia, serif';
+      ctx.fillStyle = '#D8C9A0';
+      ctx.fillText('satu cup satu cerita', 256, 135);
+      return new THREE.CanvasTexture(c);
+    }
+    label.material = new THREE.MeshStandardMaterial({ map: makeLabelTexture(), roughness:0.6 });
+
+    // --- ambient steam (sprites) ---
+    const steamGroup = new THREE.Group();
+    function makeSteamTexture(){
+      const c = document.createElement('canvas'); c.width=64;c.height=64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32,32,0,32,32,32);
+      g.addColorStop(0,'rgba(255,255,255,0.5)'); g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(0,0,64,64);
+      return new THREE.CanvasTexture(c);
+    }
+    const steamTex = makeSteamTexture();
+    const steamMat = new THREE.SpriteMaterial({ map:steamTex, transparent:true, opacity:0.35, depthWrite:false });
+    const steamSprites = [];
+    for (let i=0;i<5;i++){
+      const s = new THREE.Sprite(steamMat.clone());
+      s.scale.set(0.9,0.9,1);
+      s.position.set((Math.random()-0.5)*0.8, 2.2+Math.random()*0.4, (Math.random()-0.5)*0.6);
+      steamGroup.add(s);
+      steamSprites.push({ sprite:s, speed:0.004+Math.random()*0.004, baseY:s.position.y, offset:Math.random()*10 });
+    }
+    cupGroup.add(steamGroup);
+
+    cupGroup.scale.set(0.92,0.92,0.92);
+    cupGroup.position.y = -0.2;
+
+    // --- flavor transition ---
+    function setFlavor(key, animate=true){
+      const f = FLAVORS[key];
+      const targetMilk = new THREE.Color(f.milk);
+      const targetBrew = new THREE.Color(f.brew);
+      if (!animate){
+        milkMat.color.copy(targetMilk); brewMat.color.copy(targetBrew); return;
+      }
+      const startMilk = milkMat.color.clone();
+      const startBrew = brewMat.color.clone();
+      const dur = 600; const t0 = performance.now();
+      function tick(){
+        const p = Math.min(1,(performance.now()-t0)/dur);
+        milkMat.color.copy(startMilk).lerp(targetMilk, p);
+        brewMat.color.copy(startBrew).lerp(targetBrew, p);
+        if (p<1) requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    // --- drag-to-rotate interaction ---
+    let dragging=false, lastX=0, lastY=0;
+    let velX = 0.0032, velY = 0;
+    let targetRotY = 0, targetRotX = -0.05;
+
+    function pointerDown(e){
+      dragging = true; velX = 0; velY = 0;
+      const p = e.touches ? e.touches[0] : e;
+      lastX = p.clientX; lastY = p.clientY;
+    }
+    function pointerMove(e){
+      if (!dragging) return;
+      const p = e.touches ? e.touches[0] : e;
+      const dx = p.clientX - lastX, dy = p.clientY - lastY;
+      targetRotY += dx*0.008;
+      targetRotX = Math.max(-0.6, Math.min(0.6, targetRotX + dy*0.006));
+      velX = dx*0.0009;
+      lastX = p.clientX; lastY = p.clientY;
+    }
+    function pointerUp(){ dragging = false; }
+
+    mount.addEventListener('mousedown', pointerDown);
+    window.addEventListener('mousemove', pointerMove);
+    window.addEventListener('mouseup', pointerUp);
+    mount.addEventListener('touchstart', pointerDown, {passive:true});
+    mount.addEventListener('touchmove', (e)=>{ pointerMove(e); }, {passive:true});
+    window.addEventListener('touchend', pointerUp);
+
+    // flavor switch UI
+    const flavorDots = document.querySelectorAll('.flavor-dot');
+    const flavorLabel = document.getElementById('flavorLabel');
+    flavorDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        flavorDots.forEach(d=>d.classList.remove('active'));
+        dot.classList.add('active');
+        current = dot.dataset.flavor;
+        setFlavor(current);
+        flavorLabel.textContent = dot.dataset.name;
+        // little "pop" feedback
+        cupGroup.scale.set(0.98,0.98,0.98);
       });
     });
 
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  </script>
-</body>
+    // resize handling
+    function onResize(){
+      w = mount.clientWidth; h = mount.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w/h; camera.updateProjectionMatrix();
+      renderer.setSize(w,h);
+    }
+    window.addEventListener('resize', onResize);
 
+    let t = 0;
+    function animate(){
+      requestAnimationFrame(animate);
+      t += 0.016;
+
+      if (!dragging){
+        targetRotY += velX;
+        velX *= 0.965;
+        // gentle idle autorotate baseline
+        if (Math.abs(velX) < 0.0006) velX = 0.0022;
+      }
+      cupGroup.rotation.y += (targetRotY - cupGroup.rotation.y) * 0.12;
+      cupGroup.rotation.x += (targetRotX - cupGroup.rotation.x) * 0.12;
+
+      // gentle bob
+      cupGroup.position.y = -0.2 + Math.sin(t*0.9)*0.07;
+
+      // ice jiggle
+      iceGroup.children.forEach((cube,i)=>{
+        cube.rotation.x += 0.002*(i%2?1:-1);
+        cube.rotation.y += 0.0015;
+      });
+
+      // steam rise
+      steamSprites.forEach(st=>{
+        st.sprite.position.y = st.baseY + ((t*st.speed*40 + st.offset) % 1.6);
+        const p = ((t*st.speed*40 + st.offset) % 1.6)/1.6;
+        st.sprite.material.opacity = 0.35*(1-p);
+        st.sprite.scale.set(0.9+p*0.6,0.9+p*0.6,1);
+        st.sprite.position.x += Math.sin(t+st.offset)*0.0015;
+      });
+
+      // cup gentle scale settle after flavor pop
+      cupGroup.scale.x += (0.92-cupGroup.scale.x)*0.08;
+      cupGroup.scale.y += (0.92-cupGroup.scale.y)*0.08;
+      cupGroup.scale.z = cupGroup.scale.x;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  })();
+</script>
+</body>
 </html>
